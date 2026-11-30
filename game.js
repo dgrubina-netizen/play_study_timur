@@ -107,7 +107,8 @@ const activities = {
   expedition: ['Ekspedycja', 'data-exp="menu"'],
   map: ['Krainy geograficzne Polski', 'href="./krainy-polski.html"'],
   chemistry: ['Szyfr pierwiastków', 'href="./chemia.html"'],
-  english: ['Past Simple czy Present Perfect?', 'href="./angielski.html"']
+  english: ['Past Simple czy Present Perfect?', 'href="./angielski.html"'],
+  biology: ['Układ krwionośny', 'href="./biologia.html"']
 };
 function portalRead(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -173,6 +174,11 @@ function home(){
             <h3>Angielski</h3>
             <div class="hq-actions">${missionButton('english','Past Simple czy Present Perfect?',true)}<p>Luki, pytania, przeczenia i tłumaczenia</p></div>
           </article>
+          <article class="hq-card">
+            <div class="hq-thumb chem" aria-hidden="true"><span>♥</span><span>O₂</span></div>
+            <h3>Biologia</h3>
+            <div class="hq-actions">${missionButton('biology','Układ krwionośny',true)}<p>Krew, serce, naczynia i krwiobiegi</p></div>
+          </article>
         </div>
       </section>
       <section id="postepy" aria-labelledby="progress-title">
@@ -182,6 +188,7 @@ function home(){
           <div class="hq-stat"><strong>Geografia · ekspedycja</strong><p>${missionCount} / 7 ukończonych misji</p></div>
           <div class="hq-stat"><strong>Chemia · ostatnia kartkówka</strong><p>${resultLabel(saved.chemistry, 'Brak wyniku')}</p></div>
           <div class="hq-stat"><strong>Angielski · ostatni test</strong><p>${resultLabel(saved.english, 'Brak wyniku')}</p></div>
+          <div class="hq-stat"><strong>Biologia · ostatni test</strong><p>${resultLabel(saved.biology, 'Brak wyniku')}</p></div>
         </div>
       </section>
     </div>
