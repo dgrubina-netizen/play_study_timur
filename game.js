@@ -104,6 +104,7 @@ const activities = {
   legacy: ['Archiwum · starsze fiszki', 'data-study="menu"'],
   timeline: ['Maszyna czasu', 'data-start="history"'],
   radar: ['Radar Polski', 'data-start="geo"'],
+  geography2: ['Środowisko przyrodnicze Polski · cz. 2', 'href="./geografia-2.html"'],
   expedition: ['Ekspedycja', 'data-exp="menu"'],
   map: ['Krainy geograficzne Polski', 'href="./krainy-polski.html"'],
   chemistry: ['Szyfr pierwiastków', 'href="./chemia.html"'],
@@ -162,7 +163,7 @@ function home(){
           <article class="hq-card">
             <div class="hq-thumb geo">${icons.geo}</div>
             <h3>Geografia</h3>
-            <div class="hq-actions">${missionButton('radar','Radar Polski · 6 tematów',true)}${missionButton('map')}${missionButton('expedition')}</div>
+            <div class="hq-actions">${missionButton('geography2','Środowisko Polski · cz. 2',true)}${missionButton('radar','Radar Polski · 6 tematów')}${missionButton('map')}${missionButton('expedition')}</div>
           </article>
           <article class="hq-card">
             <div class="hq-thumb chem" aria-hidden="true"><span><small>26</small>Fe</span><span><small>29</small>Cu</span><span><small>47</small>Ag</span></div>
@@ -185,7 +186,7 @@ function home(){
         <h2 class="section-title" id="progress-title">Postępy</h2>
         <div class="hq-stats">
           <div class="hq-stat"><strong>Historia · ostatni sprawdzian</strong><p>${resultLabel(saved.history, 'Brak wyniku')}</p></div>
-          <div class="hq-stat"><strong>Geografia · ekspedycja</strong><p>${missionCount} / 7 ukończonych misji</p></div>
+          <div class="hq-stat"><strong>Geografia · ekspedycja</strong><p>${missionCount} / 7 ukończonych misji</p><p>Środowisko Polski · cz. 2 · ${resultLabel(saved.geography2, 'Brak wyniku')}</p></div>
           <div class="hq-stat"><strong>Chemia · ostatnia kartkówka</strong><p>${resultLabel(saved.chemistry, 'Brak wyniku')}</p></div>
           <div class="hq-stat"><strong>Angielski · ostatni test</strong><p>${resultLabel(saved.english, 'Brak wyniku')}</p></div>
           <div class="hq-stat"><strong>Biologia · ostatni test</strong><p>${resultLabel(saved.biology, 'Brak wyniku')}</p></div>
