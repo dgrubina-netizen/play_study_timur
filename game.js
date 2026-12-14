@@ -107,6 +107,7 @@ const activities = {
   geography2: ['Środowisko przyrodnicze Polski · cz. 2', 'href="./geografia-2.html"'],
   expedition: ['Ekspedycja', 'data-exp="menu"'],
   map: ['Krainy geograficzne Polski', 'href="./krainy-polski.html"'],
+  air: ['Powietrze', 'href="./powietrze.html"'],
   chemistry: ['Szyfr pierwiastków', 'href="./chemia.html"'],
   english: ['Past Simple czy Present Perfect?', 'href="./angielski.html"'],
   biology: ['Układ krwionośny', 'href="./biologia.html"']
@@ -168,6 +169,7 @@ function home(){
           <article class="hq-card">
             <div class="hq-thumb chem" aria-hidden="true"><span><small>26</small>Fe</span><span><small>29</small>Cu</span><span><small>47</small>Ag</span></div>
             <h3>Chemia</h3>
+            <div class="hq-actions">${missionButton('air','§ 8 · Powietrze',true)}<p>6 lekcji · 41 zadań · sprawdzian</p></div>
             <div class="hq-actions">${missionButton('chemistry','Szyfr pierwiastków',true)}<p>22 pierwiastki · trening i kartkówka</p></div>
           </article>
           <article class="hq-card">
@@ -187,6 +189,7 @@ function home(){
         <div class="hq-stats">
           <div class="hq-stat"><strong>Historia · ostatni sprawdzian</strong><p>${resultLabel(saved.history, 'Brak wyniku')}</p></div>
           <div class="hq-stat"><strong>Geografia · ekspedycja</strong><p>${missionCount} / 7 ukończonych misji</p><p>Środowisko Polski · cz. 2 · ${resultLabel(saved.geography2, 'Brak wyniku')}</p></div>
+          <div class="hq-stat"><strong>Chemia · powietrze</strong><p>${resultLabel(saved.air, 'Brak wyniku')}</p></div>
           <div class="hq-stat"><strong>Chemia · ostatnia kartkówka</strong><p>${resultLabel(saved.chemistry, 'Brak wyniku')}</p></div>
           <div class="hq-stat"><strong>Angielski · ostatni test</strong><p>${resultLabel(saved.english, 'Brak wyniku')}</p></div>
           <div class="hq-stat"><strong>Biologia · ostatni test</strong><p>${resultLabel(saved.biology, 'Brak wyniku')}</p></div>
