@@ -99,6 +99,7 @@ const icons = {
 };
 const portalKey = 'portal-timura-v1';
 const activities = {
+  january: ['Powstanie styczniowe', 'href="./powstanie-styczniowe.html"'],
   archive: ['Przygotowanie do poprawy', 'href="./historia.html"'],
   preparation: ['Przygotowanie do poprawy', 'href="./historia.html"'],
   legacy: ['Archiwum · starsze fiszki', 'data-study="menu"'],
@@ -135,7 +136,7 @@ function home(){
   game=null;
   const saved=portalRead(portalKey,{});
   const last=Object.hasOwn(activities,saved.last)?saved.last:null;
-  const recent=last??'archive';
+  const recent=last??'january';
   const found=portalRead('radar-polski-expedition-v1',[]);
   const missionCount=Array.isArray(found)?new Set(found.filter(i=>Number.isInteger(i)&&i>=0&&i<7)).size:0;
   screen.innerHTML=`<div class="hq">
@@ -150,7 +151,7 @@ function home(){
       <section class="hq-cover" aria-labelledby="featured">
         <span class="eyebrow">${last?'Ostatnia aktywność':'Misja na start'}</span>
         <h2 id="featured">${activities[recent][0]}</h2>
-        <p>${last?'Wróć do ostatnio otwartej gry lub wybierz nową misję.':'Przygotuj się do sprawdzianu z historii · dział II, tematy 1–3.'}</p>
+        <p>${last?'Wróć do ostatnio otwartej gry lub wybierz nową misję.':'Historia · Powstanie styczniowe. Poznaj źródła i rozwiąż zadania.'}</p>
         ${missionButton(recent,last?'Kontynuuj →':'Rozpocznij misję →',true)}
       </section>
       <section id="przedmioty" aria-labelledby="subjects-title">
@@ -159,7 +160,7 @@ function home(){
           <article class="hq-card">
             <div class="hq-thumb">${icons.history}</div>
             <h3>Historia</h3>
-            <div class="hq-actions">${missionButton('archive','Poprawa · tematy 1–3',true)}${missionButton('timeline')}${missionButton('legacy')}</div>
+            <div class="hq-actions">${missionButton('january','Powstanie styczniowe',true)}${missionButton('archive','Poprawa · tematy 1–3')}${missionButton('timeline')}${missionButton('legacy')}</div>
           </article>
           <article class="hq-card">
             <div class="hq-thumb geo">${icons.geo}</div>
@@ -187,7 +188,7 @@ function home(){
       <section id="postepy" aria-labelledby="progress-title">
         <h2 class="section-title" id="progress-title">Postępy</h2>
         <div class="hq-stats">
-          <div class="hq-stat"><strong>Historia · ostatni sprawdzian</strong><p>${resultLabel(saved.history, 'Brak wyniku')}</p></div>
+          <div class="hq-stat"><strong>Historia · ostatni sprawdzian</strong><p>${resultLabel(saved.history, 'Brak wyniku')}</p><p>Powstanie styczniowe · ${resultLabel(saved.january, 'Brak wyniku')}</p></div>
           <div class="hq-stat"><strong>Geografia · ekspedycja</strong><p>${missionCount} / 7 ukończonych misji</p><p>Środowisko Polski · cz. 2 · ${resultLabel(saved.geography2, 'Brak wyniku')}</p></div>
           <div class="hq-stat"><strong>Chemia · powietrze</strong><p>${resultLabel(saved.air, 'Brak wyniku')}</p></div>
           <div class="hq-stat"><strong>Chemia · ostatnia kartkówka</strong><p>${resultLabel(saved.chemistry, 'Brak wyniku')}</p></div>
