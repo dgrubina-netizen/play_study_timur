@@ -46,7 +46,14 @@ function pick(i){
  if(!quiz){el('feedback').textContent=(i+1)+'. '+names[i]+(i===21?' — część Karpat Zachodnich.':i===20?' — łańcuch górski obejmujący m.in. Tatry, Beskidy i Bieszczady.':'');}
  else if(!queue.length)return;
  else if(i!==queue[0]){missed.add(queue[0]);el('feedback').textContent='Tu jest '+names[i]+'. Spróbuj jeszcze raz.';}
- else{if(!missed.has(i))score++;solved.add(i);queue.shift();el('feedback').textContent='Tak! '+names[i]+'.';}
+ else{if(!missed.has(i))score++;solved.add(i);queue.shift();
+  if(!queue.length){
+    try{
+      const k='portal-timura-v1';
+      localStorage.setItem(k,JSON.stringify({...JSON.parse(localStorage.getItem(k)||'{}'),map:{score,total}}));
+    }catch{}
+  }
+  el('feedback').textContent='Tak! '+names[i]+'.';}
  showRegionCard(i);draw();el('pins').querySelector('[data-i="'+i+'"]')?.focus({preventScroll:true});
 }
 el('pins').addEventListener('click',e=>{const pin=e.target.closest('[data-i]');if(pin)pick(Number(pin.dataset.i));});

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff2f6">
-<title>Śladami dzieci z Bullerbyn</title>
+<title>Poczta na sznurku · Dzieci z Bullerbyn</title>
 <style>
 :root{--ink:#253b2c;--muted:#4b6153;--paper:#fff7e7;--card:#fffdf7;--leaf:#245c42;--border:#ddd9c2}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 "DM Sans",system-ui,sans-serif}main{max-width:950px;margin:auto;padding:clamp(14px,4vw,38px)}
@@ -34,25 +34,77 @@ h1,h2{font-weight:400;color:#644b65}
 button,select{border-radius:14px}.map button.done,details p{background:#f2e9f7}.chapter{box-shadow:0 8px 24px #79516e0a}.mode button:not([aria-pressed="true"]){background:#f9edf3}
 button:hover:not(:disabled):not(.primary):not([aria-current]):not([aria-pressed="true"]),.back:hover{background:#f2e7f4}
 :focus-visible{outline-color:#936799}
+
+:root{--ink:#463552;--muted:#715571;--paper:#fff8f8;--card:#fffefd;--leaf:#694386;--border:#eadbe8}
+main{max-width:980px;padding-top:12px}.hero{padding:18px 24px;position:relative;background:linear-gradient(112deg,#fee9eb,#f0e5fb)}.hero h1{max-width:none;font:700 clamp(1.7rem,5vw,2.7rem)/1.07 Georgia,serif}.hero p{margin:6px 0 0;max-width:56ch}.hero img{width:125px;height:auto;margin:-14px 0}
+.way{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:9px}.way .back{margin-bottom:0}
+#wire{display:flex;gap:1em;font-size:.85rem;font-weight:650;margin-top:8px}.street{flex:1}.street progress{margin-top:4px;height:7px;accent-color:#7c5e95}
+.route{margin:12px 0 6px;display:grid;grid-template-columns:1fr 2fr}.route label{min-width:0;font-size:.87rem;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:0}.route select{width:100%;font-size:1rem;text-overflow:ellipsis}
+.routebook{margin:0 0 9px}.routebook summary{font-weight:650;font-size:.95rem;min-height:44px;padding:10px 0}
+.routebook #tally{font-weight:600}.routebook progress{margin-bottom:6px}.map button.stamped{box-shadow:inset 0 -4px 0 #d49038}
+.chapter{padding:clamp(12px,2.4vw,25px)}h2{font-size:clamp(1.55rem,4vw,2rem);line-height:1.13}
+#title{scroll-margin-top:38px}.mailbox{background:#fffaee;border:1px solid #efdfc3;box-shadow:0 6px 0 #efe0cd65;position:relative;border-radius:20px;padding:clamp(12px,2.4vw,24px);margin-top:17px}
+.track{display:flex;align-items:center;justify-content:space-between;font-size:2rem;color:#824f75;line-height:1;position:relative;max-width:100%;height:34px}
+.track:before{content:'';position:absolute;left:5%;right:5%;top:48%;border-top:2px dashed #b78088}
+.track i{position:absolute;left:var(--along);top:45%;background:#c76681;width:29px;height:20px;border-radius:3px;transform:translate(-50%,-50%);box-shadow:0 2px 0 #9c3e60;transition:left .45s}
+.track i:before{content:'';display:block;border:11px solid transparent;border-width:11px 14.5px 0;border-top-color:#ffbfba;width:0;height:0}
+.track span{background:#fffaee;z-index:1}.sent .track i{background:#3c897b;box-shadow:0 2px #225150}.sent .track i:before{border-top-color:#a6e2ce}
+.kind{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:6px 0;color:#795166;font-size:.87rem}.kind button{background:transparent;font-size:.91rem;border-color:#e3c9b0}.kind strong{letter-spacing:.02em}
+h3{margin:0 0 4px;font-size:clamp(1.17rem,3vw,1.42rem)}#clue,.warn{font-weight:550;padding:9px 13px;background:#fbe2d7;border-radius:12px;margin:8px 0}.adult{margin:26px 0 8px}
+.pigeonholes:not(:empty){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:15px}
+.mailbox .slot,.mailbox .fragment{color:inherit;border:1px solid #ddcacf;box-shadow:0 3px 0 #ead6d3;background:#fff;line-height:1.38;text-align:left;overflow-wrap:anywhere;white-space:normal;min-height:50px;padding:12px 14px}
+.slot span{display:block;color:#805469;font-weight:700;font-size:.87rem}.slot strong{font-weight:560}
+.mailbox .slot:disabled{opacity:1}.mailbox .slot:disabled:not(.locked){background:#f6eadf;border:1px dashed #ceac98;box-shadow:none}.mailbox .slot.current:disabled{background:#f3e7fd;border:2px dashed #866298}
+.mailbox .slot.locked{background:#dff4e9;color:#2a594b;border-color:#8ec4a5}
+#pile:not(:empty){display:grid;gap:10px;margin-top:13px}.mailbox .fragment:before{content:'✦';color:#ad587b;margin-right:10px}
+.mailbox .fragment.ruled{text-decoration:line-through;opacity:.63;box-shadow:none}.mailbox .fragment:hover:not(:disabled){background:#fff0fa}
+#postFeedback:not(:empty){padding:9px 0 0;color:#704368;font-size:.94rem;font-weight:600}
+#postActions:not(:empty){display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:15px}
+#postActions button{font-weight:650;min-height:48px}.delivery{display:flex;align-items:flex-start;gap:18px;margin-top:18px}
+.delivery p{margin-bottom:6px}.delivery .why{color:#5d396a;font-weight:630;margin:12px 0 0}.stamp{flex-shrink:0;display:grid;place-items:center;min-width:68px;min-height:68px;border:6px double #488474;border-radius:50%;font:700 1.65rem Georgia,serif;color:#387565;transform:rotate(-15deg)}
+@media(max-width:620px){
+  main{padding:9px 11px}.hero{padding:13px 15px;border-radius:22px}.hero img{width:75px}.hero p,.way{font-size:.91rem}
+  .route{grid-template-columns:minmax(0,1fr);gap:6px}.route label:first-child{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+  .route label:last-child{font-size:0}.route label:last-child select{width:100%;font-size:1rem}
+  .pigeonholes:not(:empty){grid-template-columns:1fr}.mailbox .slot{display:grid;align-items:center;gap:10px;grid-template-columns:1fr 1.5fr;min-height:45px;padding:6px 9px}
+  .mailbox .fragment{padding:10px}#postActions button{flex-grow:1}.delivery{display:block}.stamp{float:right;min-width:52px;min-height:52px;margin:0 0 9px 9px;font-size:1.3rem}
+}
+@media(max-width:410px){.hero img{display:none}.way{font-size:.85rem;gap:3px}.way .back{padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<a class="back" href="../nika-soft/index.html">← Wróć do portalu Niki</a>
+<div class="way"><a class="back" href="../nika-soft/index.html">← Kraina obłoków</a><strong id="sealCount"></strong></div>
 <header class="hero">
-<div><h1>Śladami dzieci z Bullerbyn</h1><p>Wybierz przeczytany rozdział i opowiedz, co się w nim wydarzyło.</p></div>
-<div class="art" aria-hidden="true">☁<span>✧</span></div>
+<div><h1>Poczta na sznurku</h1><p>Przeczytaj rozdział „Dzieci z Bullerbyn”. Napraw list i zdobądź pieczątkę!</p><div id="wire"></div></div>
+<img src="../game-art/moonpony.svg" alt="" width="128" height="128">
 </header>
 <div class="route">
 <label for="part">Część książki<select id="part"><option value="0">I · rozdziały 1–17</option><option value="1">II · rozdziały 18–32</option><option value="2">III · rozdziały 33–44</option></select></label>
-<strong id="tally"></strong>
-</div>
-<progress id="progress" max="44" value="0" aria-label="Omówione rozdziały"></progress>
 <label class="chapter-picker" for="chapter-picker">Rozdział w książce<select id="chapter-picker"></select></label>
-<div id="map" class="map" role="group" aria-label="Wybierz rozdział"></div>
+</div>
+<details class="routebook"><summary>Spis rozdziałów i dziennik czytania</summary>
+<strong id="tally"></strong>
+<progress id="progress" max="44" value="0" aria-label="Omówione rozdziały"></progress>
+<small>Złota kreska: list wysłany. Znak ✓: rozdział omówiony.</small>
+<div id="map" class="map" role="group" aria-label="Wybierz rozdział"></div></details>
 <section class="chapter" aria-labelledby="title">
 <p class="kicker" id="label"></p>
 <h2 id="title" tabindex="-1"></h2>
+<p id="memory" class="warn" hidden>Nie udało się zapisać postępów w przeglądarce. Możesz grać dalej na tej stronie.</p>
+<div id="mailbox" class="mailbox">
+  <div class="track" aria-hidden="true"><span>⌂</span><i></i><span>⌂</span></div>
+  <div class="kind"><strong id="postKind"></strong><button id="clueButton" type="button" aria-expanded="false" aria-controls="clue">Wskazówka</button></div>
+  <h3 id="job" tabindex="-1"></h3>
+  <p id="mission" tabindex="-1"></p>
+  <p id="clue" hidden></p>
+  <div id="dock"></div>
+  <div id="pile"></div>
+  <p id="postFeedback" role="status"></p>
+  <div id="postActions"></div>
+</div>
+<h3 class="adult">Porozmawiajmy o rozdziale</h3>
 <div class="mode" role="group" aria-label="Rodzaj pytań">
 <button type="button" id="recall" aria-pressed="true">Przypomnij sobie rozdział</button>
 <button type="button" id="details" aria-pressed="false">Tuż po lekturze</button>
@@ -839,9 +891,259 @@ try {
 } catch {}
 
 function save() {
-  try { localStorage.setItem(key,JSON.stringify({selected,done:[...done],mode})); } catch {}
+  try { localStorage.setItem(key,JSON.stringify({selected,done:[...done],mode})); } catch {el('memory').hidden=false;}
 }
 
+/* Game progress belongs to the mailbox, not the original family reading log. */
+const post = (name,pairs,hint,why) => ({name,kind:'post',labels:pairs.map(p=>p[0]),cards:pairs.map(p=>p[1]),hint,why});
+const order = (name,a,b,c,hint,why) => ({name,kind:'order',labels:['Na początku','Potem','Na końcu'],cards:[a,b,c],hint,why});
+const fix = (name,a,b,c,repair,d,e,f,hint,why) => ({name,kind:'fix',cards:[a,b,c],repair,corrections:[d,e,f],hint,why});
+// Autorskie łamigłówki. Wszystkie numery w zapisie gracza są liczone od zera,
+// tak samo jak zaznaczenia w starym dzienniku czytania.
+const letters = [
+  // Każda przesyłka ma trzy koperty do zaadresowania, pomieszane fragmenty
+  // albo błąd do wytropienia i naprawienia. Układ na ekranie jest losowany.
+  post('Nowe adresy', [
+    ['Zagroda Środkowa','Lisa i jej dwaj bracia'],
+    ['Zagroda Północna','Anna i Britta'],
+    ['Zagroda Południowa','Olle']
+  ],'Policz dzieci, które tu mieszkają na początku książki. Rodzeństwa nie rozdzielamy.','W trzech domach mieszka sześcioro dzieci: 3 + 2 + 1. Który z domów opisuje narratorka jako własny?'),
+  fix('Raport o duchu', 'Lisa dzieliła pokój z braćmi.', 'Po gałęziach lipy można było dotrzeć do Ollego.', 'Krzesło w pokoju poruszał podmuch z okna.', 'Co tak naprawdę poruszało krzesłem?', 'Nitka ciągnięta przez braci','Łapa schowanego kota','Gałąź lipy', 'Kto chciał wywołać wrażenie, że w pokoju jest duch?', 'Z daleka widać było ruch, ale nie było widać nitki. Jak odróżnisz to, co ktoś zobaczył, od tego, co sobie wyobraził?'),
+  order('Nie widać prezentu', 'Lisa myśli, że nie dostała prezentu.', 'Tata pokazuje jej nowy pokój.', 'Lisa nie musi już spać w pokoju braci.', 'Zacznij od tego, co Lisa czuła, zanim dowiedziała się o niespodziance.', 'Jeszcze przed chwilą było jej przykro. Co zmieniło się nie tylko w urodziny, ale i w kolejne wieczory?'),
+  post('Szyfr spod okna', [
+    ['Prezent od przyjaciółek','Książka z bajkami'],
+    ['Przesyłka między oknami','Pudełko na sznurku'],
+    ['Znak: „Przyjdź!”','Trzy błyski latarki']
+  ],'Który sposób kontaktu działa szczególnie dobrze po ciemku?', 'Jeden sygnał zapraszał do siebie, a drugi pozwalał przesłać wiadomość. Dlaczego położenie okien miało znaczenie?'),
+  order('Ostatni szkolny dzień','Uczniowie dekorują salę.', 'Rodzice oglądają, czego dzieci się nauczyły.', 'Zaczynają się wakacje.', 'Kiedy w klasie trzeba było rozwiesić chorągiewki?', 'Tego dnia zmieniła się publiczność. Komu zazwyczaj dzieci pokazywały, co umieją?'),
+  order('Z grządki pod dach','Dzieci wyrywają chwasty.', 'Burza zmusza je do szukania schronienia u Kristin.', 'Wracają z małymi kotkami.', 'Pomyśl, co przerwało pracę w ogrodzie.', 'Wizyta nie była zaplanowana. Co mogłoby się nie wydarzyć, gdyby świeciło słońce?'),
+  post('Czyje to ślady?', [
+    ['Trzymał Svippa na łańcuchu','Szewc'],
+    ['Często przynosił psu jedzenie','Olle'],
+    ['Odkupił psa','Tata Ollego']
+  ],'Dwie osoby pomogły psu. Jedna zdobyła jego zaufanie, a druga zapłaciła za niego.', 'Pieniądze pozwoliły zmienić dom Svippa. Czym zdobywa się zaufanie zwierzęcia?'),
+  fix('Zwierzęca pomyłka','Lisa zajmowała się królikami.', 'Dzieci czytały dziadziusiowi gazety.', 'Albert dostał nowe imię, bo okazał się kaczką.', 'Jakim zwierzęciem była Albertyna?', 'Kurą','Gęsią','Indyczką', 'Przypomnij sobie ptaka, którym opiekował się Bosse.', 'Imię trzeba było zmienić, kiedy wyszło na jaw, że to kura. Jak dziadziuś odwdzięczał się dzieciom za czytanie?'),
+  post('Dwa sekrety i trop',[
+    ['Tajemnica dziewczynek','Polanka pełna poziomek'],
+    ['Tajemnica chłopców','Kryjówki w sianie'],
+    ['Wskazówka przejęta przez Lisę','Mapa na sznurku']
+  ],'Pomyśl, co da się przesłać pocztą od okna do okna.', 'Mapa zdradziła tylko jeden z sekretów. Komu udało się zachować drugi?'),
+  order('Noc bez łóżek','Dziewczynki zabierają kanapki i okrycia do stogu.', 'Dziwne odgłosy budzą strach.', 'Rankiem dzieci wracają, żeby się ogrzać.', 'Zacznij od przygotowań na noc.', 'Odgłosy były żartem chłopców. Czy dzieci wróciły do domu ze strachu, czy z innego powodu?'),
+  fix('Kto obudził Lisę?','Opowieść dziadziusia zainspirowała dziewczynki.', 'Dziewczynki umówiły się na sygnał sznurkiem.', 'Anna obudziła Lisę dokładnie tak, jak planowały.', 'Kto naprawdę pociągnął za sznurek?', 'Chłopcy','Dziadziuś','Mama Lisy', 'Plan i to, co się stało, to dwie różne rzeczy. Kto jeszcze spał?', 'Anna wciąż spała. Jak myślisz, co Lisa mogła wywnioskować z samego szarpnięcia?'),
+  post('Obsada zabawy w dom',[
+    ['Pani domu','Britta'],
+    ['Agata','Lisa'],
+    ['Dziecko','Anna']
+  ],'Nie szukaj prawdziwej rodziny. To role w zabawie między skałami.', 'Ze skrzynek i skrawków tkanin powstał pokój. Co się stało z zabawą, gdy przyszli chłopcy?'),
+  order('Pies na tropie','Dziewczynki zauważają, że chłopcy znikają.', 'Svipp odnajduje Ollego.', 'Dziewczynki przyłączają się do zabawy chłopców.', 'Zanim można kogoś znaleźć, trzeba zauważyć, że go nie ma.', 'Tym razem ślad znalazł pies, a nie mapa. Jaką budowlę odkryły dziewczynki?'),
+  order('Dlaczego byli w szkole?','Wieść o odwołaniu lekcji nie dociera do Bullerbyn.', 'Dzieci przychodzą do szkoły i zastają chorą panią.', 'Pomagają nauczycielce przygotować posiłek.', 'Która wiadomość mogła oszczędzić im długiego marszu?', 'Brak wiadomości miał nieoczekiwaną dobrą stronę. Na czym polegała?'),
+  fix('Domowy teatr','Dziewczynki znalazły ubrania na strychu.', 'Chłopcy także się przebrali.', 'Widzem przedstawienia był szewc.', 'Dla kogo zagrali mali aktorzy?', 'Dla dziadziusia','Dla nauczycielki','Dla Kristin', 'Przypomnij sobie kogoś, komu dzieci często czytały gazety.', 'Z ubrań dorosłych powstały kostiumy. Czy wszyscy umawiali się na przebieranki od samego początku?'),
+  order('Zasypana droga','Wiatr i zaspy utrudniają powrót ze szkoły.', 'Dzieci znajdują schronienie u szewca.', 'Rodzice przyjeżdżają po dzieci z pługiem.', 'Która trudność sprawiła, że dzieci nie mogły iść dalej?', 'Trochę śniegu to świetna zabawa, ale zaspy zatrzymały wędrowców. Kto dał im schronienie, a kto pomógł wrócić?'),
+  post('Świąteczna pracownia',[
+    ['Podarunek od nauczycielki','Książki z bajkami'],
+    ['Materiał na ozdoby','Kolorowy papier'],
+    ['Budowla ze śniegu','Latarnia']
+  ],'Co można czytać, co można wycinać, a co z czasem się roztopi?', 'Ozdoby powstawały wspólnie. U kogo dzieci pracowały wieczorem?'),
+  post('Księga mieszkańców',[
+    ['Wnuczki dziadziusia','Anna i Britta'],
+    ['Pomoc w Środkowej Zagrodzie','Agata i Oskar'],
+    ['Siódme dziecko we wsi','Siostra Ollego']
+  ],'W jednej zagrodzie rodzina właśnie się powiększyła.', 'Nie każde dziecko było wnukiem lub wnuczką dziadziusia. Dlaczego jednak wszystkie tak go nazywały?'),
+  fix('Konkurs o piernik','W butelce były ziarna grochu.', 'Do Kristin trafiła mała choinka.', 'Wielki piernik wygrała Lisa.', 'Kto najlepiej oszacował liczbę ziaren?', 'Dziadziuś','Anna','Olle', 'Zwycięzca konkursu był starszy od pozostałych dzieci.', 'Ziarna były zagadką, a piernik nagrodą. Czym się różniła nagroda od prezentu dla Kristin?'),
+  order('Okręty na śniegu','Lasse wyciąga sanie do drewna.', 'Dzieci wyobrażają sobie okręty i urządzają wyścig.', 'Sanie chłopców wpadają w zaspę.', 'Najpierw potrzebny był przedmiot, dopiero potem można go było przemienić w zabawie.', 'Sanie wciąż były saniami, mimo że dzieci widziały w nich okręty. Kto z dorosłych także chciał zjeżdżać?'),
+  post('Sylwestrowy zegar',[
+    ['Cel nocnego czuwania','Doczekać północy'],
+    ['Kształt z wróżby Lisy','Rower'],
+    ['Zasnął za wcześnie','Bosse']
+  ],'Jedna koperta opisuje plan, druga marzenie, a trzecia osobę.', 'Dzieci miały wspólny plan. Czy to znaczy, że każdy osiągnął ten sam cel?'),
+  post('Dwa światy u cioci',[
+    ['Pojazd, którym przyjechali','Sanie'],
+    ['Piec w udawanym lesie','Skrzynia'],
+    ['Zabawka podziwiana przez dziewczynki','Domek dla lalek']
+  ],'Tylko w jednej kopercie zwykła rzecz udaje coś innego.', 'Piec istniał w wyobraźni, ale skrzynia była prawdziwa. Co jeszcze w zabawie stało się czymś innym?'),
+  order('Tajemnica przerębla','Dorośli wycinają lód do lodowni.', 'Lasse ślizga się za blisko otworu i wpada do wody.', 'Pozostałe dzieci wspólnie go wyciągają.', 'Które zdarzenie wyjaśnia, skąd wziął się otwór w lodzie?', 'To wydarzenia z lektury, nie instrukcja ratowania. W prawdziwym wypadku nie wchodź na lód, wołaj dorosłego i dzwoń pod 112.'),
+  fix('Notatka ze szkoły','W klasie zakwiczała dmuchana świnka.', 'Britta zastępowała panią.', 'Na prima aprilis dzieci schowały szkolny zegar.', 'Co dzieci zrobiły z zegarem?', 'Przestawiły go, żeby pani pomyślała, że zaspała.','Wymieniły go na klepsydrę.','Pomalowały go na zielono.', 'Żart miał sprawić, żeby pani poczuła się spóźniona.', 'Zmienione wskazanie zegara nie zmieniło prawdziwej godziny. Po co uczniowie przyszli tak wcześnie?'),
+  post('Wielkanocne przesyłki',[
+    ['Żart na plecach','Karteczki z napisami'],
+    ['Stroje w Wielki Czwartek','Przebrania za Baby Jagi'],
+    ['Zwycięzca konkursu z jajkami','Bosse']
+  ],'Jedną z psot łatwiej zobaczyć u kolegi niż u siebie.', 'Kartki, kostiumy i jajka to różne zabawy. Jaką historię można było usłyszeć u dziadziusia?'),
+  order('Niekończące się zakupy','Lisa nie znajduje ołówka i nie zapisuje listy.', 'Dziewczynki wymyślają piosenkę o zakupach.', 'Po wyjściu przypominają sobie o kolejnych sprawunkach.', 'Dlaczego dziewczynki w ogóle potrzebowały piosenki?', 'Piosenka miała im pomóc zapamiętać zakupy. Jaki ślad mówi nam, że ten sposób nie wystarczył?'),
+  fix('Muzyka przy młynie','Jan opowiedział o Wodniku.', 'Dzieci wróciły do młyna po ciemku.', 'Zagadka się wyjaśniła: muzykę grał prawdziwy Wodnik.', 'Skąd naprawdę dochodziła muzyka?', 'Lasse grał na grzebieniu.','Młynarz gwizdał.','Bosse grał na flecie.', 'Odróżnij to, w co dzieci wierzyły po opowieści, od tego, co później odkryły.', 'Muzyka była prawdziwa, ale jej źródło inne, niż sądziły dzieci. Czy sam dźwięk dowodził istnienia Wodnika?'),
+  order('Zmiana zdania','Olle zachwyca się siostrą, a inne dzieci nie podzielają zachwytu.', 'Na chrzcinach dzieci uznają, że Kerstin jest śliczna.', 'Lisa i Anna pomagają przy opiece nad dziewczynką.', 'Najpierw odszukaj dwie różne opinie o noworodku.', 'Dzieci zmieniły zdanie. Czy opinię o urodzie można sprawdzić tak samo jak imię dziewczynki?'),
+  post('Deszczowa lista',[
+    ['W kuchni','Pieczenie ciasta'],
+    ['Na werandzie','Malowanie stołu'],
+    ['Na strychu','Wiadomość o perłach']
+  ],'Pomyśl o miejscu dla piekarnika, miejscu dla stołu i miejscu dla starych drobiazgów.', 'Jedno z tych zajęć zapowiada całkiem nową przygodę. Które i dlaczego?'),
+  order('Puszka bez pereł','Dziewczynki znajdują puszkę pod kamieniami.', 'W środku czytają żartobliwą wiadomość.', 'Zostawiają własny żart dla chłopców.', 'Poszukiwaczki musiały najpierw znaleźć pojemnik.', 'Kartka zapowiadała perły, ale w puszce ich nie było. Jak zmienił się pomysłodawca żartu?'),
+  post('Poczta dobrych uczynków',[
+    ['Zachęta do sprawiania radości','Nauczycielka'],
+    ['Prośba, by nie deptać po mokrej podłodze','Agata'],
+    ['Lalka i książka w prezencie','Marta']
+  ],'Jedna osoba dała pomysł, druga właśnie myła podłogę, a trzecia była chora.', 'Dobra intencja nie zawsze wystarcza. Dlaczego wyjście z kuchni też mogło być pomocą?'),
+  fix('Telegram urodzinowy','Tata Anny i Britty wygłosił przemówienie.', 'Dzieci czytały dziadziusiowi życzenia.', 'Dziadziuś obchodził siedemdziesiąte urodziny.', 'Które urodziny świętowano?', 'Osiemdziesiąte','Sześćdziesiąte','Dziewięćdziesiąte', 'Tym razem podpowiedź jest już w tytule rozdziału.', 'Część gości nie mogła przyjść osobiście. W jaki sposób ich słowa też dotarły do dziadziusia?'),
+  order('Niezwykłe odwiedziny','Do wsi przyjeżdża Monika z mamą.', 'Lasse na szczudłach zahacza o wiadro.', 'Przy pożegnaniu Lisa dostaje broszkę.', 'Rozpoznaj przyjazd, zdarzenie podczas wizyty i pożegnanie.', 'Popis nie poszedł po myśli Lassego. Co planował, a co wyszło z tego naprawdę?'),
+  order('Głodne jagniątko','Matka jagnięcia nie ma mleka.', 'Lisa karmi Pontusa z butelki.', 'Na widok Lisy Pontus przybiega do niej na pastwisku.', 'Najpierw znajdź przyczynę, dla której Lisa w ogóle musiała zająć się karmieniem.', 'Pontus nie mógł powiedzieć, że lubi Lisę. Które zachowanie może być tego dowodem?'),
+  post('Baranek na lekcji',[
+    ['Zdanie braci','Nie da się zabrać baranka do szkoły.'],
+    ['Wyjaśnienie Lisy','To przykład zwierzęcia hodowlanego.'],
+    ['Zachowanie Pontusa po wyjściu','Natychmiastowy bieg']
+  ],'Odróżnij czyjąś opinię od argumentu i od tego, co można zaobserwować.', 'Bracia i Lisa mieli różne zdania. Jaką rolę w tej historii odegrał temat lekcji?'),
+  fix('Spóźniony powrót','Dziewczynki kupiły słodycze dla dziadziusia.', 'Dzieci zaglądały do ptasiego gniazda.', 'Bosse zatrzymał znalezioną koronę wyłącznie dla siebie.', 'Co zrobił Bosse ze znalezioną monetą?', 'Kupił słodycze dla wszystkich.','Kupił sobie notes.','Wrzucił ją do skarbonki.', 'Pomyśl, czy z monety skorzystała jedna osoba, czy cała grupa.', 'Po drodze było wiele przystanków. Jak wytłumaczysz mamie Lisy, dlaczego powrót tak długo trwał?'),
+  post('Trop zagubionego zęba',[
+    ['Bał się utraty zęba','Olle'],
+    ['Zrobił coś podczas snu kolegi','Lasse'],
+    ['Miejsce, gdzie zawisł ząb','Lampa']
+  ],'Dwie koperty są dla chłopców, a trzecia mówi o miejscu.', 'Olle podziękował kolegom. Czy jednak zgoda śpiącej osoby jest możliwa? Nie powtarzaj tego pomysłu.'),
+  fix('Bajka czy rzeczywistość?', 'Miejscem zabawy był parów ze strumykiem.', 'Dziewczynki udawały księżniczki.', 'Gdy czar zadziałał, pojawił się książę.', 'Co wydarzyło się naprawdę?', 'Żaba uciekła.','Książę przyniósł koronę.','Żaba zaczęła mówić.', 'Odróżnij wymyślone zakończenie bajki od zachowania zwierzęcia.', 'Dziewczynki przeniosły się w świat wyobraźni, ale żaba pozostała żabą. Po czym to poznajesz?'),
+  post('Skrzynia z niespodzianką',[
+    ['Pierwotna zawartość','Mleczne zęby chłopców'],
+    ['Kryjówka dziewczynek','Strych'],
+    ['Żart dołożony do skrzyni','Sztuczna szczęka Agaty']
+  ],'Odróżnij schowane skarby od przedmiotu, który ktoś dołożył później.', 'Żart nawiązywał do zawartości skrzyni. Dlaczego sztuczna szczęka pasowała do niego lepiej niż skarpetka?'),
+  order('Droga na wyspę','Dzieci chronią się przed burzą w Grzmiącej Jamie.', 'Na wyspie baran rusza za Lassem.', 'Lasse wydostaje się z szopy przez dach.', 'Zanim dzieci trafiły na wyspę, musiały przeczekać burzę.', 'Tytuł mówi o bawołach. Jakie zwierzę w rzeczywistości przestraszyło dzieci?'),
+  fix('Wróżba pod poduszką','Mieszkańcy tańczyli wokół ukwieconego słupa.', 'Dziewczynki miały pokonać dziewięć płotów w milczeniu.', 'Lisa zobaczyła we śnie swojego przyszłego męża.', 'Jak zakończyła się wróżba Lisy?', 'Nic jej się nie przyśniło.','Przyśnił jej się ślub.','Przyśniła jej się podróż.', 'Co Lisa chciała zobaczyć, a co rzeczywiście zapamiętała po przebudzeniu?', 'Życzenie to nie to samo co wynik. Które zdanie było życzeniem Lisy?'),
+  order('Lepsze miejsce dla stoiska','Kierowcy mijają pierwsze stoisko.', 'Dzieci przenoszą wiśnie tam, gdzie samochody zwalniają.', 'Po sprzedaży dzieci dzielą się zarobkiem po równo.', 'Najpierw była trudność, potem zmiana planu, a na końcu wynik.', 'Cena to nie wszystko. Co na zakręcie zmieniło szansę, że kierowcy zauważą stoisko?'),
+  post('Dzień z małą Kerstin',[
+    ['Zadanie dziewczynek','Opieka nad siostrą Ollego'],
+    ['Niespodzianka na spacerze','Wejście do rowu z wodą'],
+    ['Powód trudnego mycia','Czarna pasta do butów']
+  ],'Pomyśl, co wydarzyło się na dworze, a co w domu.', 'Po tym dniu dziewczynki miały wątpliwości. Co może być trudne w pracy opiekunki, choć wydaje się proste?'),
+  order('Ostatnia przesyłka','Dzieci wyruszają z ojcami nad jezioro.', 'Wieczorem słuchają opowieści przy ognisku.', 'O poranku wyciągają kosze pełne raków.', 'Znajdź początek wyprawy, wieczór, a potem poranek.', 'Lisa była i zmęczona, i szczęśliwa. Jak to możliwe, że oba uczucia pasują do jednego powrotu?')
+];
+const mailStore='nika.poczta.v1';
+let stamps=new Set();
+let game;
+function readStamps() {
+  try {
+    const saved=JSON.parse(localStorage.getItem(mailStore));
+    if(Array.isArray(saved?.stamps)) for(const i of saved.stamps) if(Number.isInteger(i)&&letters[i]) stamps.add(i);
+  } catch {}
+}
+function shuffle(values) {
+  const arr=[...values];
+  for(let i=arr.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[j],arr[i]]=[arr[i],arr[j]];
+  }
+  return arr;
+}
+function make(tag, label, cls='') {
+  const node=document.createElement(tag);
+  node.className=cls; node.textContent=label;
+  return node;
+}
+function clicker(label,fn,cls='') {
+  const b=make('button',label,cls);
+  b.type='button'; b.addEventListener('click',fn);
+  return b;
+}
+function startPost() {
+  game={pile:shuffle([0,1,2]),slots:[],fixed:new Set(),bad:new Set(),repair:false,finished:stamps.has(selected)};
+  if(game.pile.join('')==='012') game.pile=[1,2,0];
+  el('clue').hidden=true;
+  el('clue').textContent=letters[selected].hint+'  W razie potrzeby zajrzyj do książki: str. '+pages[selected]+'.';
+  el('clueButton').setAttribute('aria-expanded','false');
+  drawPost();
+}
+function showBookkeeping(){
+  el('sealCount').textContent='Pieczątki: '+stamps.size+' / '+letters.length;
+  for(const b of el('map').children){
+    const stamped=stamps.has(Number(b.dataset.index));
+    b.classList.toggle('stamped',stamped);
+    if(stamped) b.setAttribute('aria-label',b.getAttribute('aria-label')+', list doręczony');
+  }
+  el('wire').replaceChildren();
+  for(let i=0;i<3;i++){
+    const total=starts[i+1]-starts[i], count=[...stamps].filter(n=>n>=starts[i]&&n<starts[i+1]).length;
+    const label='Część '+['I','II','III'][i]+': '+count+' z '+total+' listów';
+    const group=make('span','','street');
+    const name=make('span',['I','II','III'][i]+' · '+count+'/'+total);
+    const bar=make('progress','');
+    bar.setAttribute('aria-label',label); bar.max=total; bar.value=count;
+    group.append(name,bar); el('wire').append(group);
+  }
+}
+function drawPost(msg='',target='') {
+  const task=letters[selected];
+  const job=el('job'), dock=el('dock'), pile=el('pile'), actions=el('postActions'), help=el('clueButton');
+  for(const n of [dock,pile,actions]) n.replaceChildren();
+  dock.className='pigeonholes';
+  job.textContent=task.name;
+  el('postFeedback').textContent=msg;
+  el('postKind').textContent=game.finished?'Doręczono':'List nr '+(selected+1)+' · '+({post:'Adresowanie',order:'Kolejność',fix:'Błąd w liście'})[task.kind];
+  help.hidden=game.finished || game.repair;
+  if(help.hidden) el('clue').hidden=true;
+  el('mailbox').classList.toggle('sent',game.finished);
+  el('mailbox').style.setProperty('--along',game.finished?'94%':(task.kind==='fix'?(game.repair?51:6):6+game.slots.filter(x=>x!=null).length*21)+'%');
+  if(game.finished){
+    el('mission').textContent=stamps.size===letters.length?'Cała poczta dostarczona! Wszystkie 44 pieczątki są twoje.':'Pieczątka zdobyta! Teraz spróbuj opowiedzieć o tej przygodzie.';
+    const seal=make('span',String(selected+1),'stamp');
+    seal.setAttribute('aria-label','Pieczątka z numerem '+(selected+1));
+    dock.className='delivery';
+    const recap=make('div','');
+    if(task.kind==='fix') recap.append(make('strong',task.repair+' '+task.corrections[0]));
+    else task.cards.forEach((v,i)=>recap.append(make('p',task.labels[i]+': '+v)));
+    recap.append(make('p',task.why,'why'));
+    dock.append(seal,recap);
+    const redo=clicker('Zagraj jeszcze raz',()=>{game.finished=false;drawPost('','job')});
+    actions.append(redo);
+    let next=Array.from({length:letters.length},(_,i)=>(i+1+selected)%letters.length).find(n=>!stamps.has(n));
+    if(next!==undefined) actions.append(clicker('List nr '+(next+1)+' →',()=>openChapter(next),'primary'));
+    else {const home=make('a','Wróć na mapę →','back');home.href='../nika-soft/';actions.append(home);}
+  } else if(task.kind==='fix'){
+    const cards=game.repair?task.corrections:task.cards;
+    el('mission').textContent=game.repair?'Teraz napraw list. '+task.repair:'Jedno zdanie jest nieprawdziwe. Znajdź je, a potem popraw.';
+    for(const i of game.pile) {
+      const wrong=game.bad.has(i);
+      const b=clicker(cards[i],()=>{
+        if(i===(game.repair?0:2)){
+          if(game.repair) deliver();
+          else{game.repair=true; game.bad.clear(); game.pile=shuffle([0,1,2]);drawPost('Błąd znaleziony! Wybierz właściwą wiadomość.','mission')}
+        } else {
+          game.bad.add(i);
+          drawPost(game.repair?'Ten fragment też nie pasuje. Przypomnij sobie zakończenie tego wątku.':'To prawdziwe zdanie. Szukaj pomylonego szczegółu. '+task.hint,'free');
+        }
+      },'fragment'+(wrong?' ruled':''));
+      b.disabled=wrong;pile.append(b);
+    }
+  } else {
+    el('mission').textContent=task.kind==='order'?'Odtwórz historię. Dotykaj pasków od pierwszego wydarzenia do ostatniego.':'Dopasuj przesyłki do podpisów. Dotknij kartki dla wyróżnionego okienka.';
+    const next=task.cards.findIndex((_,i)=>game.slots[i]==null);
+    const rest=game.pile.filter(i=>!game.slots.includes(i));
+    for(let i=0;i<3;i++){
+      const n=game.slots[i],locked=game.fixed.has(i);
+      const slot=clicker('',()=>{game.slots[i]=null;drawPost('Możesz teraz wybrać inną kartkę.','free')},
+        'slot'+(next===i?' current':'')+(locked?' locked':''));
+      slot.append(make('span',(locked?'✓ ':((i+1)+'. '))+task.labels[i]),make('strong',n==null?(next===i?'Tu połóż kartkę':'···'):task.cards[n]));
+      slot.disabled=n==null || locked;
+      if(!slot.disabled) slot.setAttribute('aria-label',slot.textContent+' · zdejmij kartkę');
+      dock.append(slot);
+    }
+    for(const i of rest) pile.append(clicker(task.cards[i],()=>{game.slots[next]=i;drawPost('','free')},'fragment'));
+    if(next===-1){
+      actions.append(clicker('Wyślij list →',()=>{
+        game.slots.forEach((x,i)=>{if(x===i)game.fixed.add(i);else game.slots[i]=null});
+        if(game.fixed.size===3) deliver();
+        else drawPost((game.fixed.size?'Dobrą kartkę zostawiam na miejscu. ':'')+task.hint,'free');
+      },'primary'));
+    }
+    if(!msg && game.slots.some(v=>v!=null)) el('postFeedback').textContent='Dotknij włożonej kartki, aby ją wyjąć.';
+  }
+  if(target==='free') (pile.querySelector('button:not(:disabled)')||actions.querySelector('button'))?.focus({preventScroll:true});
+  else if(target) el(target).focus({preventScroll:true});
+}
+function deliver(){
+  readStamps();stamps.add(selected);
+  try{localStorage.setItem(mailStore,JSON.stringify({stamps:[...stamps]}))}catch{el('memory').hidden=false}
+  game.finished=true;renderProgress();drawPost('','job');
+}
+el('clueButton').addEventListener('click',()=>{
+  el('clue').hidden=!el('clue').hidden;
+  el('clueButton').setAttribute('aria-expanded',String(!el('clue').hidden));
+});
+readStamps();
 function renderProgress() {
   el('tally').textContent = 'Omówione rozdziały: ' + done.size + ' / ' + chapters.length;
   el('progress').value = done.size;
@@ -852,6 +1154,7 @@ function renderProgress() {
     button.textContent = (done.has(index) ? '✓ ' : '') + (index + 1);
     button.setAttribute('aria-label','Rozdział ' + (index + 1) + (done.has(index) ? ', omówiony' : ''));
   }
+  showBookkeeping();
 }
 
 function render(focus=false) {
@@ -875,7 +1178,8 @@ function render(focus=false) {
   el('next').disabled = selected===chapters.length-1;
   el('status').textContent = '';
   renderProgress();
-  if (focus) el('title').focus();
+  startPost();
+  if (focus) {el('title').focus({preventScroll:true}); el('title').scrollIntoView({block:'start'});}
 }
 
 function renderQuestions() {

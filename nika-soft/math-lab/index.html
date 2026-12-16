@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#342b68">
+<title>Wyspa Świetlików • Matematyka</title>
+<style>
+*{box-sizing:border-box}html{background:#242045;color:#312955;font-family:ui-rounded,"Nunito","Trebuchet MS",system-ui,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 30% 0,#7168aa75,transparent 58%),linear-gradient(155deg,#302552,#242845 70%);padding:0 12px 32px}
+button,input,a{font:inherit;color:inherit;touch-action:manipulation}
+button,a{cursor:pointer;transition:transform .15s,background .2s;-webkit-tap-highlight-color:transparent;text-decoration:none}
+button{border:none;background:#f0ecfc;min-height:44px;padding:10px 15px;border-radius:16px;font-weight:750}
+button:hover:not(:disabled),a:hover{filter:brightness(.97);transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(2px)}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #e37b33;outline-offset:3px}
+main,.top{max-width:980px;margin:auto}
+.top,.row,.between,.actions,.segments,.mini,.stepper{display:flex;align-items:center;gap:10px}
+.top,.between{justify-content:space-between}
+.top{min-height:66px;color:#fff4ed;gap:5px;font-weight:700}
+.top>*{font-size:.92rem;padding:10px 12px;border-radius:18px;background:#ffffff15;color:inherit;min-height:44px;display:inline-flex;align-items:center}
+.top .count{color:#ffe792;white-space:nowrap}
+h1,h2,h3,p{margin:0}p,.note{line-height:1.45}h1{font-size:clamp(1.7rem,5vw,3.35rem);line-height:1.08;letter-spacing:-.04em}
+h2{font-size:clamp(1.3rem,3.5vw,2rem);line-height:1.2;letter-spacing:-.025em}
+small,.small{font-size:.88rem;font-weight:600}.eyebrow{font-size:.78rem;line-height:1.5;letter-spacing:.105em;text-transform:uppercase;font-weight:850;color:#7651a2}
+.sheet{background:#fffaf6;border-radius:28px;padding:clamp(15px,3vw,30px);box-shadow:0 6px #170e3444,0 20px 55px #130d2d2b}
+.primary,.go{color:white;background:#6645be;box-shadow:0 4px #452994;padding:13px 22px}
+.primary:not(:disabled):active,.go:not(:disabled):active{box-shadow:0 1px #452994}
+.gold{background:#ffdf83;color:#332451;box-shadow:0 4px #efa449;padding:14px 22px}
+.hero{background:linear-gradient(130deg,#453278,#6658b4 63%,#af77bd);border:1px solid #bba8f561;color:white;display:grid;grid-template-columns:48% 52%;align-items:center;overflow:hidden;border-radius:28px;position:relative}
+.hero .copy{padding:clamp(18px,3vw,34px);padding-right:0;position:relative;z-index:1}
+.hero p{margin:12px 0 18px;font-weight:550;color:#fff6ff;max-width:400px}
+.hero .eyebrow{color:#ffe491;margin-bottom:9px}
+.scene{width:100%;height:auto;display:block}
+.bob{animation:bob 4.5s ease-in-out infinite;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-5px) rotate(1deg)}}
+.twinkle{animation:light 3.2s ease-in-out infinite alternate}
+@keyframes light{to{opacity:.55}}
+@keyframes fly{from{transform:translate(var(--dx),var(--dy))}to{transform:none}}
+@keyframes pop{from{transform:translateY(10px) scale(.8);opacity:.2}to{transform:none;opacity:1}}
+@keyframes reveal{from{opacity:.15;transform:translateY(4px)}}
+@keyframes grow{from{stroke-dasharray:0 800}to{stroke-dasharray:800 800}}
+.maphead{color:white;margin:24px 2px 14px;flex-wrap:wrap}
+.maphead button{background:#ffffff16;color:white}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.route{background:#fff8f1;border-radius:21px;padding:16px;text-align:left;display:flex;align-items:center;gap:12px;line-height:1.28;box-shadow:0 4px #170e3455}
+.route:nth-child(3n+2){background:#f9ebff}.route:nth-child(3n){background:#e2f6f5}
+.route span{flex:1}.route small{display:block;color:#675884;margin-top:3px;font-size:.81rem}
+.route .num{border-radius:50%;background:#dfd3f6;color:#553999;display:grid;place-items:center;min-width:42px;width:42px;height:42px;font-size:1.1rem}
+.route.won .num{background:#146b67;color:#fff}.route.current{box-shadow:0 0 0 3px #ffd984,0 4px #7f668d}
+.route[disabled]{opacity:.8;background:#d7d1e6}
+.silent{color:#cdc6eb;text-align:center;margin:20px auto;font-size:.84rem;line-height:1.4}
+.silent a{text-decoration:underline}
+.mission-head{margin-bottom:20px;align-items:start;gap:6px}
+.steps{display:flex;gap:5px;flex-wrap:wrap;justify-content:end;align-self:center}
+.steps i{display:block;width:17px;height:9px;border-radius:10px;background:#dfd8ed}.steps i.past{background:#258578}.steps i.here{background:#9260d8;width:27px}
+.playgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(272px,33%);gap:22px;align-items:start}
+.board{border-radius:23px;background:linear-gradient(155deg,#e9e3ff,#f7edff 60%,#ffefe6);padding:17px 14px;overflow:hidden;text-align:center;min-width:0}
+.board .big{font-size:clamp(1.7rem,4.2vw,2.4rem);font-weight:850;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.board .mini{justify-content:center;flex-wrap:wrap;margin-top:10px}
+.stage{display:grid;align-content:center;min-height:187px;margin:6px auto;animation:reveal .4s ease}
+.visual{width:100%;height:auto;display:block;margin:auto;max-height:232px}
+.segments{justify-content:center;gap:5px;flex-wrap:wrap;margin:8px 0 0}
+.segments button{background:#fffcffb5;font-size:.88rem;padding:9px 13px}
+.segments button.on{background:#594183;color:white}
+.caption{font-size:1.07rem;font-weight:650;line-height:1.38;color:#423164;min-height:3em;max-width:500px;margin:8px auto 0}
+.actions{justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.controls{display:grid;gap:12px;align-content:start}
+.controls h3{line-height:1.4;font-size:1.15rem}
+.meter{height:6px;border-radius:10px;background:#e6dcf7;overflow:hidden;margin:5px 0}
+.meter div{height:100%;border-radius:inherit;background:#7a58c3;transition:width .3s}
+.hint{background:#fff1d2;color:#68441f;border-radius:15px;font-weight:560;padding:12px;font-size:.97rem;line-height:1.38}
+.ok{background:#daf4eb;color:#174e4b}
+.answer{border-radius:15px;display:flex;gap:8px;align-items:center}
+.answer input{background:#fff;border:2px solid #c9b8e3;border-radius:14px;min-width:0;flex:1;width:90px;padding:9px 8px;color:#38225f;font-size:1.4rem;font-weight:800;text-align:center}
+.answer button{padding:12px 16px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keys button{background:#f2ecfc;box-shadow:0 2px #d5c7e9;font-size:1.2rem}.keys .small{font-size:.88rem}
+.stepper{justify-content:center}.stepper strong{font-size:1.6rem;min-width:56px;text-align:center}.stepper button{min-width:54px;font-size:1.2rem}
+.story{font-size:1.16rem;font-weight:650;line-height:1.38;margin-bottom:12px;background:#fff2dc;border-radius:17px;padding:14px}
+.check{margin:8px 0;text-align:center}
+.tiles{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tiles button{padding:10px 13px;min-width:44px;background:white;border:2px solid #c9b8e3}
+.tiles button.pick{color:white;background:#6347ab;border-color:#6347ab}
+.solved{text-align:center}.solved p{margin:12px auto;font-size:1.06rem;max-width:500px}.solved .scene{max-width:370px;margin:10px auto;background:#6455a5;border-radius:23px}
+.tabgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}.tabgrid button{font-size:1.1rem}.tabgrid small{display:block;font-weight:600;margin-top:4px}.filled{background:#caefe5;color:#165750}
+.stars{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:500px;margin:12px auto}
+.stars span{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;background:#efe9f9;font-weight:700}.stars span.filled{background:#abe3d4}
+#info{font-size:.88rem;margin:10px auto;color:#ffe8b5;text-align:center}
+@media(max-width:820px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}.hero p{font-size:.93rem}.playgrid{gap:14px}.top{min-height:61px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .copy{padding:21px 20px 0}.scene{max-width:370px;margin:0 auto}.hero .copy p{margin:8px 0 12px}.hero .eyebrow{margin-bottom:6px}.hero .scene{max-height:195px}.routes{grid-template-columns:1fr;gap:10px}.route{padding:11px 15px}.route span{font-size:1.02rem}.maphead{margin:19px 2px 12px}
+.playgrid{grid-template-columns:1fr}.controls{gap:9px}.stage{min-height:120px}.board{padding:11px 8px}.mission-head{margin-bottom:12px}.caption{font-size:1rem;min-height:auto}.controls h3{font-size:1.07rem}.keys{grid-template-columns:repeat(5,1fr)}.keys button{padding:9px 6px}.keys .small{grid-column:span 2}.keys button:last-child{grid-column:span 3}
+.top>*{font-size:.86rem;padding:8px 10px}.steps i{width:12px}.steps i.here{width:18px}.tabgrid{grid-template-columns:repeat(2,1fr)}.stars{gap:3px}.stars span{font-size:.84rem;border-radius:6px}.story{font-size:1.04rem;padding:10px}
+}
+@media(max-width:360px){body{padding:0 8px 24px}.sheet{padding:12px}.top>*{font-size:.78rem;padding:8px}.maphead button{font-size:.82rem;padding:8px}.segments button{font-size:.79rem;padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<body><header id="top" class="top"></header><main id="app"></main><p id="info" role="status"></p><noscript>Włącz JavaScript, aby rozpocząć grę.</noscript>
+<script>
+'use strict';
+const app=document.getElementById('app'),topbar=document.getElementById('top'),notice=document.getElementById('info');
+const key='nika.mathLab.v1';
+let saved={won:[],facts:[],resume:{},miss:{},last:1},saveOK=true;
+try{const p=JSON.parse(localStorage.getItem(key));if(p&&Array.isArray(p.won)&&Array.isArray(p.facts)&&p.resume&&p.miss)saved=p;}catch(e){saveOK=false}
+let id=1,idx=0,mode='map',view=0,frame=0,movie=null,steps=[],cur,move=0,errors=0,done=false,trial='',route=[],table=0,wordOp='',phase='',timer=0;
+const missions=[
+['Port dziesiątki','Pary do 10','Uruchom łódkę. W każdej skrzynce musi świecić dokładnie 10 lampek.'],
+['Most dwóch brzegów','Dodawanie do 20','Połącz dwa brzegi. Przenieś świetliki tak, żeby na pierwszym brzegu było ich 10.'],
+['Zatoka powrotów','Odejmowanie do 20','Odeślij część świetlików do lasu. Zatrzymaj się na dziesiątce, potem leć dalej.'],
+['Pracownia lamp','Dodawanie z wymianą','Wiąż po dziesięć małych lampek w jeden długi sznur.'],
+['Targ sznurów','Odejmowanie z wymianą','Rozwiąż sznur, żeby mieć dość luźnych lampek.'],
+['Zamek setek','Duże liczby','Oświetl mury zamku. Dziesięć sznurów wypełnia jedno duże okno.'],
+['Świetlny ogród','Równe grupy i mnożenie','Ustaw świetliki w równych rzędach. Nie musisz liczyć ich po jednym.'],
+['Przystań podziału','Dzielenie i sprawdzanie','Podziel świetliki po równo i sprawdź wynik mnożeniem.'],
+['Wielka latarnia','Finał • 6 wyzwań','Wieża czeka na ostatnie światło. Odczytaj zamówienia i wybierz, jak liczyć.']
+];
+const lessons=[
+[['?',8,2],['?',6,4],['?',9,1],['+',5,3],['−',9,4],['?',3,7],['?',7,3,'Na łódce jest 10 miejsc. Wsiadło 7 świetlików. Ile miejsc jest wolnych?']],
+[['+',8,7],['+',9,5],['+',6,8],['+',7,5],['+',8,6,'Na pomoście świeci 8 lampionów. Szop zawiesił jeszcze 6. Ile lampionów świeci teraz?']],
+[['−',15,7],['−',13,5],['−',17,8],['−',11,4],['−',14,6,'W porcie było 14 łódek. Odpłynęło 6. Ile łódek zostało?']],
+[['+',28,17],['+',23,14],['+',36,28],['+',45,19],['+',27,35,'Do pierwszej chatki potrzeba 27 lampek, a do drugiej 35. Ile lampek potrzeba łącznie?']],
+[['−',52,27],['−',68,35],['−',41,16],['−',70,24],['−',63,29,'Były 63 lampki. Szop rozdał sąsiadom 29. Ile lampek mu zostało?']],
+[['+',250,50],['+',170,60],['−',320,60],['−',500,100],['+',460,80,'W wieży świeciło 460 lampek. Zapalono kolejne 80. Ile świeci teraz?']],
+[['×',3,4],['×',2,5],['×',4,6],['×',7,8],['×',5,9,'Na każdym z 5 drzew wisi po 9 lampionów. Ile lampionów wisi na wszystkich drzewach?']],
+[[':',24,6],[':',15,3],[':',42,7],[':',72,9],[':',32,4,'Szop rozdał 32 latarenki po równo 4 załogom. Ile latarenek dostała każda załoga?']],
+[['+',27,16,'Na przystani stało 27 łódek. Przypłynęło 16. Ile łódek jest teraz na przystani?'],['−',51,18,'Na bal było 51 biletów. Sprzedano 18. Ile biletów jeszcze można sprzedać?'],['×',6,7,'W sali jest 6 stołów. Na każdym jest 7 świec. Ile świec jest w sali?'],[':',56,8,'Rozdziel 56 kwiatów po równo do 8 wazonów. Ile kwiatów będzie w jednym wazonie?'],['−',340,70,'W magazynie było 340 lampek. Do portu zabrano 70. Ile zostało?'],['+',42,9,'Zapaliło się tyle świateł, ile świec na 6 stołach po 7. Jeszcze 9 zapalono na szczycie. Ile świateł świeci razem?']]
+];
+const answer=([op,a,b])=>op==='?'?10-a:op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b;
+const mult=q=>q[0]==='×'||q[0]===':';
+const n=(count,f)=>Array.from({length:count},(_,i)=>f(i)).join('');
+const btn=(a,t,c='',extra='')=>'<button type="button" class="'+c+'" data-act="'+a+'" '+extra+'>'+t+'</button>';
+const won=i=>saved.won.includes(i),total=()=>saved.won.length;
+const badge=i=>i<9?'Latarnia '+i:'Latarnia finałowa';
+const pending=()=>missions.findIndex((_,j)=>!won(j+1))+1;
+function persist(){try{localStorage.setItem(key,JSON.stringify(saved));saveOK=true}catch(e){saveOK=false}status()}
+function status(){notice.textContent=saveOK?'':'Pamięć jest niedostępna. Postępy zostaną tylko do zamknięcia strony.'}
+function pause(){clearTimeout(timer);timer=0}
+function header(){
+ topbar.innerHTML=(mode==='map'?'<a href="../index.html">‹ Wróć do krainy</a>':btn('home','‹ Mapa'))+
+ (mode==='practice'&&table?btn('tables','Tabliczka'):mode==='map'?'':btn('read','Czytaj', '', 'aria-label="Przeczytaj na głos po polsku"'))+
+ '<span class="count">✦ '+total()+' / 9</span>';
+ status()
+}
+function render(html,up=true){app.innerHTML=html;header();if(up)window.scrollTo(0,0)}
+function read(){
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){notice.textContent='To urządzenie nie obsługuje czytania. Skorzystaj z podpisów.';return}
+ speechSynthesis.cancel();let t=[...app.querySelectorAll('h2,.story,.big,.caption,.controls h3,.hint')].map(e=>e.textContent).join('. ');
+ if(!t)t=app.querySelector('p')?.textContent||'';
+ let u=new SpeechSynthesisUtterance(t.replaceAll('□',' ile ').replaceAll(':',' podzielić przez ').replaceAll('×',' razy ').replaceAll('−',' minus ').replaceAll('+',' plus ').replaceAll('=',' równa się '));u.lang='pl-PL';u.rate=.88;u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))notice.textContent='Głos niedostępny. Możesz czytać podpisy.'};speechSynthesis.speak(u)
+}
+
+function scene(){
+ const stars=n(24,i=>`<circle class="twinkle" cx="${8+(i*91)%432}" cy="${7+(i*73)%138}" r="${1+(i%3)*.65}" style="animation-delay:-${i/7}s" fill="#fff1ba"/>`)
+ const lights=n(9,i=>{let x=160+(i%3)*30,y=82+Math.floor(i/3)*36;return `<rect x="${x}" y="${y}" width="19" height="25" rx="8" fill="${won(i+1)?'#ffef9d':'#4a3e79'}"/><path d="M${x} ${y+12}h19m-9 -12v25" stroke="#674374" stroke-width="2"/>`})
+ return `<svg class="scene" viewBox="0 0 450 295" role="img" aria-label="Szop w łódce. W wieży świeci się ${total()} z 9 okien.">
+ <defs><linearGradient id="tide" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#6fcac8"/><stop offset="1" stop-color="#36618b"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff5a9"/><stop offset="1" stop-color="#fff5a9" stop-opacity="0"/></radialGradient></defs>
+ ${stars}<circle cx="345" cy="69" r="63" fill="url(#glow)" opacity=".55"/><circle cx="345" cy="69" r="37" fill="#ffefc3"/>
+ <path d="M15 169Q65 83 105 145Q146 95 241 140Q315 90 348 137Q419 94 470 157V250H14Z" fill="#56427e"/>
+ <path d="M10 181 Q46 156 112 176T251 173T367 174T469 155V322H30Q-15 245 10 181Z" fill="url(#tide)"/>
+ ${n(12,i=>`<path d="M${20+i*37%390} ${198+(i*31)%89}q12 4 25 0" fill="none" stroke="#bce6ed" stroke-opacity=".6" stroke-linecap="round" stroke-width="3"/>`)}
+ <ellipse cx="176" cy="183" rx="126" ry="16" fill="#3c507a"/><ellipse cx="176" cy="175" rx="116" ry="14" fill="#9ad6a3"/>
+ ${[70,101,274,305].map((x,i)=>`<g transform="translate(${x} ${177-i*3}) scale(${i%2?.95:.63})"><path d="M0 0V-97" stroke="#643e67" stroke-width="8"/><path d="M0-110L-22-62H-14L-33-23H33L14-62H22Z" fill="${i%2?'#4c9798':'#70c1b2'}"/></g>`).join('')}
+ <path d="M149 177V67H249V177Z" fill="#fac3a7"/><path d="M145 175V69H156V175M245 175V69H254V175" stroke="#cb777e" stroke-width="6"/><path d="M130 72L199 16L268 72Z" fill="#ed8198" stroke="#713f7a" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M145 112H253M145 148H253" stroke="#d58387" stroke-width="5"/>${lights}
+ <g class="bob"><path d="M306 236Q452 194 418 146Q372 135 373 182Q375 210 306 205" stroke="#413963" stroke-width="5" fill="#9b94bc"/>
+ <path d="M391 146L410 185M375 181L392 205" stroke="#504569" stroke-width="13"/>
+ <ellipse cx="319" cy="218" rx="46" ry="48" fill="#afa7cf" stroke="#413963" stroke-width="5"/>
+ <path d="M258 150Q230 79 302 125M343 124Q414 72 379 154" stroke="#413963" stroke-width="6" fill="#bcb3d3" stroke-linejoin="round"/>
+ <path d="M264 142L255 119 287 132M351 134L382 115 373 144" fill="#ffb5bd"/>
+ <path d="M249 174Q249 117 318 116Q381 117 387 174Q382 207 315 208Q254 205 249 174" fill="#bab1d6" stroke="#413963" stroke-width="5"/>
+ <path d="M248 176Q271 124 317 164Q361 122 389 175Q374 195 343 182L317 175 290 185Q266 197 248 176" fill="#443961"/>
+ <ellipse cx="317" cy="184" rx="29" ry="18" fill="#ffecd2"/><path d="M307 177 Q317 171 327 177 Q321 188 317 187 Q313 188 307 177" fill="#33254a"/>
+ <circle cx="285" cy="164" r="7" fill="#241b42"/><circle cx="348" cy="164" r="7" fill="#241b42"/>
+ <circle cx="287" cy="161" r="3" fill="white"/><circle cx="350" cy="161" r="3" fill="white"/>
+ <path d="M310 189Q317 196 324 189" fill="none" stroke="#55375b" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M277 204Q316 217 356 204" fill="none" stroke="#fd8e9b" stroke-width="15" stroke-linecap="round"/>
+ <path d="M211 220L406 220Q390 262 348 262H257Q221 258 211 220Z" fill="#f3a277" stroke="#634374" stroke-width="5"/>
+ <path d="M215 227H401" stroke="#ffd99d" stroke-width="8" stroke-linecap="round"/>
+ <path d="M226 220V184Q245 171 256 184V220" stroke="#573d6c" stroke-width="6" fill="#ffe997" stroke-linejoin="round"/>
+ <circle cx="241" cy="201" r="45" fill="url(#glow)" class="twinkle"/></g>
+ </svg>`
+}
+function home(){
+ pause();mode='map';table=0;let start=saved.last&&saved.resume[saved.last]&&!won(saved.last)?saved.last:pending();
+ render(`<div class="hero"><div class="copy"><div class="eyebrow">Przygoda z matematyką</div><h1>Wyspa Świetlików</h1>
+ <p>${total()===9?'Cała wieża świeci! Szop wrócił do portu. Odkrywaj nowe pola tabliczki mnożenia.':'Pomóż szopowi wrócić do portu. Każda wyprawa rozświetli jedno okno w wieży.'}</p>
+ ${start?btn('enter:'+start,(saved.resume[start]?'Dokończ':'Zacznij')+' • '+missions[start-1][0]+' ›','gold'):btn('tables','Odkryj tabliczkę ›','gold')}</div>${scene()}</div>
+ <div class="between maphead"><h2>Wybierz wyprawę</h2>${btn('tables',`Tabliczka • ${saved.facts.length}/100`)}</div>
+ <div class="routes">${missions.map(([name,skill],j)=>{const k=j+1,locked=k===9&&total()<8;
+ return btn('enter:'+k,`<b class="num">${won(k)?'✓':k}</b><span>${name}<small>${locked?'Zapal najpierw 8 okien':skill}${!won(k)&&saved.resume[k]?.idx?' • '+saved.resume[k].idx+'/'+lessons[j].length:''}</small></span><b>${locked?'': '›'}</b>`,'route '+(won(k)?'won':k===start?'current':''),locked?'disabled':'')
+ }).join('')}</div>
+ <p class="silent">Bez stopera. Wracaj, kiedy chcesz. ${saveOK?'Gra zapisuje postęp w tej przeglądarce.':''}<br>
+ <a href="https://zpe.gov.pl/podstawa-programowa/edukacja-wczesnoszkolna" target="_blank" rel="noopener">Klasy I–III • Edukacja matematyczna II.2–4</a></p>`)
+}
+function tables(){
+ pause();mode='tables';table=0;
+ render(`<section class="sheet"><div class="eyebrow">Ogród • ${saved.facts.length} / 100 odkrytych pól</div><h2>Tabliczka mnożenia</h2>
+ <p style="margin-top:12px">Wybierz liczbę rzędów. Odkryj po kolei wyniki od × 1 do × 10. W każdej chwili możesz obejrzeć układ świateł.</p>
+ <div class="tabgrid">${n(10,i=>{let t=i+1,c=saved.facts.filter(x=>x.startsWith(t+'x')).length;return btn('table:'+t,`${t} × □<small>${c} / 10</small>`,c===10?'filled':'')})}</div>
+ <h3>Twój świetlny ogród</h3><div class="stars">${n(100,i=>{let a=Math.floor(i/10)+1,b=i%10+1,ok=saved.facts.includes(a+'x'+b);return `<span class="${ok?'filled':''}" title="${a} × ${b}">${ok?a*b:'·'}</span>`})}</div>
+ <div class="actions">${btn('enter:7','Jak działa mnożenie?')}${btn('enter:8','Sprawdź dzieleniem')}</div></section>`)
+}
+function startTable(k){
+ table=k;id=7;idx=0;
+ let pool=Array.from({length:10},(_,i)=>i+1).filter(b=>!saved.facts.includes(k+'x'+b))
+ if(!pool.length)pool=[1,2,3,4,5,6,7,8,9,10]
+ route=pool.map(b=>['×',k,b]);mode='practice';newTask()
+}
+function bundle(q){
+ const [op,a,b]=q,y=answer(q),sub=op==='−',u=a>=100?10:1,base=u*10;
+ const low=a%base,end=b%base,high=b-end;
+ if(op==='?')return [
+  ['Tu jest 10 miejsc. Niebieskie są zajęte.',`${a} + □ = 10`],
+  ['Każda pusta kratka to jedno wolne miejsce. Policz same puste kratki.',`10 − ${a} = □`],
+  [`Dołóż ${y}. Teraz oba rzędy są pełne.`,`${a} + ${y} = 10`]]
+ if(op==='×')return [
+  [`Liczba rzędów: ${a}. W każdym po ${b}. Zacznij od jednego rzędu.`,`1 × ${b} = ${b}`],
+  [`Ustaw ${a} ${a===1?'rząd':a<=4?'rzędy':'rzędów'}. Każdy ma tyle samo świateł.`,Array(a).fill(b).join(' + ')],
+  [`Tyle rzędów razy tyle świateł w każdym. Obrót prostokąta nie zmienia liczby świateł.`,`${a} × ${b} = ${y}`]]
+ if(op===':')return [
+  [`Do podziału: ${a}. Liczba grup: ${b}. Najpierw daj każdej grupie po jednym świetle.`,`${a} : ${b} = □`],
+  [`Dodawaj po jednym do każdej grupy. Wszystkie rzędy muszą być równe.`,`${b} × □ = ${a}`],
+  [`W każdym rzędzie jest po ${y}. Sprawdź: ${b} razy ${y} to ${a}.`,`${a} : ${b} = ${y}`]]
+ const x=a+(sub?-high:high),cross=sub?low<end:low+end>=base;
+ if(a<=10&&y<=10)return [
+ [`Zacznij od ${a} świateł.`,`${a} ${op} ${b} = □`],
+ [sub?`Zgaś ${b}. Policz światła bez krzyżyka.`:`Dołóż ${b}. Policz razem oba kolory.`,`${a} ${op} ${b} = □`],
+ [sub?`Sprawdź: dodaj z powrotem ${b}. Otrzymasz ${a}.`:`Sprawdź: zdejmij ${b}. Wrócisz do ${a}.`,`${a} ${op} ${b} = ${y}`]]
+ if(a<20&&b<10){
+  const first=sub?a-10:10-a,second=b-first;
+  return [[sub?`Z ${a} świateł zgaś ${b}. Najpierw spójrz na te poza pełną dziesiątką.`:`Chcemy dodać ${b} do ${a}. Ile brakuje do pełnej dziesiątki?`,`${a} ${op} ${b} = □`],
+  [sub?`Zgaś najpierw ${first}. Na ramce została pełna dziesiątka.`:`Przenieś ${first} z drugiej ramki. Pierwsza jest już pełna.`,`${b} = ${first} + ${second}`],
+  [sub?`Do zgaszenia zostało ${second}. Zacznij teraz od 10.`:`Na drugiej ramce zostało ${second}. To też nasze światła.`,`${a} ${op} ${first} = 10`],
+  [`Cała droga: najpierw do 10, potem jeszcze ${second}.`, `10 ${op} ${second} = ${y}`]]
+ }
+ const unitNames=u===10?['setkę','dziesiątek','dziesiątki']:['dziesiątkę','jedności','jedności']
+ let frames=[[u===1?'Długi sznur to 10 lampek. Kropka to jedna lampka.':'Duże okno to 100. Każdy sznur to 10 świateł.',`${a} ${op} ${b} = □`]]
+ if(high)frames.push([`Najpierw ${sub?'odejmij':'dodaj'} ${high}. ${end?'Zostaje jeszcze '+end+'.':'To cała zmiana.'}`,`${a} ${op} ${high} = ${x}`])
+ if(cross&&sub)frames.push([`Zamień jedną ${unitNames[0]} na 10 ${unitNames[1]}. Wartość się nie zmienia.`,`${x} = ${x-low-base} + ${low+base}`])
+ if(cross&&!sub)frames.push([`Połącz ${low/u} i ${end/u}. Zbierz 10 ${unitNames[1]} w jedną ${unitNames[0]}.`,`${low} + ${end} = ${low+end}`])
+ if(end)frames.push([`${cross&&!sub?'Po wymianie odczytaj wynik.':(sub?'Odejmij ':'Dodaj ')+end+'.'} ${cross?'Wymiana zmieniła zapis, nie wartość.':'Gotowe!'}`,`${x} ${op} ${end} = ${y}`])
+ frames.push([`Sprawdź działaniem odwrotnym: ${y} ${sub?'plus':'minus'} ${b} to ${a}.`,`${a} ${op} ${b} = ${y}`])
+ return frames
+}
+function svg(inner,h,desc){
+ return `<svg class="visual" viewBox="0 0 480 ${h}" role="img" aria-label="${desc}">${inner}</svg>`
+}
+function tx(x,y,v,size=20,color='#473063'){
+ return `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="750" text-anchor="middle">${v}</text>`
+}
+function circle(x,y,c,r=13,d=0){
+ return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" style="transform-box:fill-box;transform-origin:center;animation:pop .25s ${d}s backwards"/>`
+}
+function ten(q,f,manual=false){
+ const [o,a,b]=q,y=answer(q),sub=o==='−',pair=o==='?',split=sub?a-10:10-a;
+ const take=manual?move:(f>=(pair?2:1)?split:0),last=!manual&&f===bundle(q).length-1;
+ function block(x,amt,newAmt,removed,mark){
+  return `<rect x="${x-22}" y="29" width="216" height="89" rx="18" fill="#fffdfb"/>`+
+   n(10,j=>{let cx=x+j%5*43,cy=52+Math.floor(j/5)*42,off=j>=amt&&j<amt+removed;
+    return `<circle cx="${cx}" cy="${cy}" r="16" stroke="#bca9da" stroke-width="2" fill="#f3eef8"/>`+
+     (j<amt?(!sub&&!pair&&y>10&&x===36&&j>=a&&((!manual&&mode==='lesson'&&f===1)||(manual&&j===amt-1))?`<circle cx="${cx}" cy="${cy}" r="14" fill="#d66935" style="--dx:${276+(b-(j-a)-1)%5*43-cx}px;--dy:${52+Math.floor((b-(j-a)-1)/5)*42-cy}px;animation:fly .72s ${manual?0:(j-a)*.16}s ease both"/>`:circle(cx,cy,j>=amt-newAmt?'#d66935':'#197c81',14,j>=amt-newAmt?(j-amt+newAmt)*.08:0)):'')+
+     (off?`<path d="M${cx-9} ${cy-9}l18 18m0 -18l-18 18" stroke="#a5494f" stroke-width="4" stroke-linecap="round"/>`:mark&&j>=amt?tx(cx,cy+7,'?',19):'')})
+ }
+ if(!pair&&a<=10&&y<=10) return svg(block(154,f?y:a,!sub&&f?b:0,sub&&f?b:0,false)+tx(240,149,sub?'Zgaś '+b:'Dołóż '+b,20),165,'Ramka do 10')
+ let left=pair?a+take:sub?(last?y:10):a+take,right=pair?0:sub?Math.max(0,split-take):b-take;
+ let lab=pair?'Ile do 10?':sub?'Pierwsza dziesiątka':'Pierwsza ramka';
+ return svg(block(pair?154:36,left,sub?0:take,sub&&last?10-y:0,pair&&f===1)+
+ (pair?'':block(276,right,sub?0:right,sub?Math.min(take,split):0,false))+
+ tx(pair?240:122,149,lab,18)+(pair?'':tx(362,149,sub?'Poza dziesiątką':'Druga ramka',18)),165,`Ramki: ${left}${pair?'':' oraz '+right} świateł`)
+}
+function grid(q,f,manual=false,rotate=false){
+ const [o,a,b]=q,div=o===':',rows=div?b:a,cols=div?a/b:b;
+ let r=manual&&!div?move:!manual&&f===0&&!div?1:rows,c=manual&&div?move:!manual&&f===0&&div?1:cols;
+ let R=rotate?cols:rows,C=rotate?rows:cols;
+ const k=Math.min(36,390/C,189/R),sx=240-(C-1)*k/2,sy=100-(R-1)*k/2;
+ let body=n(R,i=>{
+ let x=sx-k*.48,m=sy+i*k;
+ return `<rect x="${x}" y="${m-k*.46}" width="${k*C}" height="${k*.92}" rx="${k*.35}" fill="${i%2?'#e1d4f5':'#fffdfd'}"/>`+
+ n(C,j=>{let used=rotate?(i<c&&j<r):(i<r&&j<c);return circle(sx+j*k,m,used?(i<5?'#227d7c':'#a35baf'):'#cbc0dc',k*.31,(i+j)*.024)})})
+ return svg(body+tx(240,225,`${r} × ${c}${rotate?'   ↻   '+c+' × '+r:''}`,21),238,`${r} rzędów po ${c}`)
+}
+function rods(q,f,manual=false){
+ const[o,a,b]=q,sub=o==='−',u=a>=100?10:1,base=10*u,high=b-b%base,x=a+(sub?-high:high),low=x%base;
+ const carry=sub?low<b%base:low+b%base>=base;
+ let val=a,large=Math.floor(a/base),small=(a%base)/u;
+ if(manual){large=Math.floor(x/base);small=(low+(sub?0:b%base))/u;large+=sub?-move:move;small+=sub?10*move:-10*move;val=large*base+small*u}
+ else if(f>=bundle(q).length-2&&f>0){val=answer(q);large=Math.floor(val/base);small=val%base/u}
+ else if(f>0){large=Math.floor(x/base);small=low/u;val=x;if(carry&&f===(high?2:1)){if(sub){large--;small+=10}else{small+=(b%base)/u;val+=b%base}}}
+ const step=Math.min(29,220/Math.max(large,1));
+ return svg(`<rect x="4" y="12" rx="15" width="230" height="161" fill="#fffbfe"/><rect x="246" y="12" rx="15" width="230" height="161" fill="#fffbfe"/>`+
+ tx(119,38,base===100?'Setki':'Dziesiątki',20)+tx(360,38,u===10?'Dziesiątki':'Jedności',20)+
+ n(large,i=>`<g transform="translate(${119+(i-(large-1)*.5)*step} 53)" style="animation:reveal .4s backwards">${n(10,j=>`<rect x="-${step*.4}" y="${j*10.4}" width="${step*.8}" height="9.5" rx="2" fill="#218183"/>`)}</g>`)+
+ n(small,i=>circle(264+i%5*48,62+Math.floor(i/5)*29,'#c86335',11,i*.022))+
+ tx(120,202,`${large} × ${base}`,22)+tx(360,202,`${small} × ${u}`,22),215,`${large} razy ${base} i ${small} razy ${u}`)
+}
+function jumps(q,f){
+ const [o,a,b]=q,y=answer(q),sub=o==='−',pair=o==='?',end=pair?10:y;
+ let seq=[a],arrows='',labels='';
+ if(!pair){
+ if(a>=20){let base=a>=100?100:10,high=b-b%base;let x=a+(sub?-high:high);if(high&&x!==y)seq.push(x)
+   let bridge=sub?Math.floor(x/base)*base:Math.ceil(x/base)*base;if(bridge!==x&&(sub?bridge>y:bridge<y))seq.push(bridge)
+ }else if(a>10||y>10)seq.push(10)
+ }
+ seq.push(end)
+ const last=seq.length-1,progress=f>=bundle(q).length-1?last:Math.min(f,last),dx=378/last;
+ for(let i=0;i<seq.length;i++){
+  const x=51+(sub?last-i:i)*dx,prior=x+(sub?dx:-dx),color=sub?'#a24d73':'#226d74';
+  labels+=`<path d="M${x} 125v17" stroke="#544673" stroke-width="3"/>`+tx(x,172,i<=progress?seq[i]:'?',23)
+  if(i)arrows+=`<path d="M${prior} 123 Q${(x+prior)/2} -13 ${x} 123" stroke="${color}" stroke-width="4" fill="none" style="animation:grow 1.8s ${i*.2}s both"/><path d="M${x} 123l${sub?18:-18} -10m${sub?-18:18} 10l${sub?-3:3} -20" stroke="${color}" stroke-width="4" fill="none"/>`+tx((x+prior)/2,37,`${sub?'−':'+'}${pair&&f<2?'?':Math.abs(seq[i]-seq[i-1])}`,25,color)
+ }
+ return svg(`<path d="M15 133H465" stroke="#7b6c99" stroke-width="3"/>${arrows}${labels}`+tx(240,209,'Skoki • długości umowne',16),222,'Kierunek skoków: '+(sub?'w lewo':'w prawo'))
+}
+function viewNames(q){return mult(q)?['Rzędy','Obróć','Skoki']:q[1]<20?['Ramki','Skoki','Zapis']:['Wymiana','Skoki','Zapis']}
+function visual(q,f,v,manual=false){
+ let [o,a,b]=q,y=answer(q);
+ if(mult(q)){
+  if(v<2)return grid(q,f,manual,v===1)
+  let r=o===':'?b:a,k=o===':'?y:b,d=406/r;
+  return svg(`<path d="M30 131H450" stroke="#776588" stroke-width="4"/>`+tx(37,161,0,18)+n(r,i=>{
+    const x=37+i*d;return `<path d="M${x} 129q${d/2} -98 ${d} 0l-10 -10m10 10l5 -15" fill="none" stroke="#197477" stroke-width="3" style="animation:grow 1.4s ${i*.13}s both"/>`+tx(x+d/2,63,'+'+(o===':'&&f===0?'?':k),18)+tx(x+d,161,f||i===0&&o==='×'?(i+1)*k:'?',18)
+  }),183,'Równe skoki na osi')
+ }
+ if(v===0)return a<20?ten(q,f,manual):rods(q,f,manual)
+ if(v===1)return jumps(q,f)
+ let s=bundle(q),text=s.slice(0,f+1).map((r,i)=>tx(240,42+43*i,r[1],i===f?29:22,i===f?'#126768':'#725d93')).join('');
+ return svg(text,Math.max(138,(f+1)*43+12),'Zapis kolejnych kroków')
+}
+function enter(k,force=false){
+ pause(); if(k===9&&total()<8)return;table=0;id=k;route=lessons[id-1];idx=force?0:(saved.resume[id]?.idx||0);
+ if(!route[idx])idx=0;
+ saved.last=id;persist()
+ if(idx||id===9){newTask();return}
+ cur=route[0];mode='lesson';phase='intro';view=0;frame=0;steps=bundle(cur);lesson()
+}
+function head(){
+ let name=table?`Ogród • mnożenie przez ${table}`:missions[id-1][0],tag=table?'Tabliczka':badge(id);
+ return `<div class="between mission-head"><div><div class="eyebrow">${tag} • ${mode==='lesson'?'Pokaz':(idx+1)+' z '+route.length}</div><h2>${name}</h2></div><div class="steps" aria-hidden="true">${n(route.length,j=>`<i class="${j<idx?'past':j===idx?'here':''}"></i>`)}</div></div>`
+}
+function segments(){
+ return `<div class="segments" aria-label="Sposób pokazywania">${viewNames(cur).map((t,j)=>btn('view:'+j,t,view===j?'on':'',`aria-pressed="${j===view}"`)).join('')}</div>`
+}
+function lesson(up=true){
+ const s=steps[frame],end=frame===steps.length-1,eq=s[1],intro=phase==='intro';
+ const resume=intro?'Zagraj ›':'Wróć do zadania ›';
+ render(`<section class="sheet">${head()}<div class="playgrid">
+ <div class="board"><div class="big" style="${eq.length>19?'font-size:1.04rem':eq.length>12?'font-size:1.35rem':''}">${eq}</div><div class="stage">${visual(cur,frame,view)}</div>
+ <div class="caption" aria-live="polite">${s[0]}</div>${segments()}</div>
+ <div class="controls"><div class="eyebrow">Film krok po kroku • ${frame+1}/${steps.length}</div>
+ <h3>${intro?missions[id-1][2]:'Spójrz jeszcze raz. Możesz zmienić sposób pokazywania.'}</h3>
+ <div class="meter"><div style="width:${(frame+1)/steps.length*100}%"></div></div>
+ <div class="row">${btn('prev','‹','','aria-label="Poprzedni krok" '+(!frame?'disabled':''))}${btn('movie',timer?'Ⅱ Pauza':end?'↺ Ponownie':'▶ Odtwórz',end?'':'primary','style="flex:1"')}${btn('next','›','','aria-label="Następny krok" '+(end?'disabled':''))}</div>
+ <p class="small">Wybierz inny widok pod rysunkiem. Strzałkami przechodzisz po jednym kroku.</p>
+ ${btn('return',resume,end?'primary':'')}</div></div></section>`,up)
+}
+function play(){
+ if(timer){pause();lesson(false);return}
+ if(frame===steps.length-1)frame=0;
+ const tick=()=>{timer=0;frame++;if(frame<steps.length-1)timer=setTimeout(tick,4200);lesson(false)}
+ timer=setTimeout(tick,4200);lesson(false)
+}
+function newTask(){
+ pause();mode='practice';cur=route[idx];view=0;frame=0;steps=bundle(cur);errors=0;done=false;move=0;trial='';wordOp='';
+ phase=cur[3]?'operation':idx===0&&!table?'model':'solve';
+ if(!table){saved.resume[id]={idx};persist()}
+ task()
+}
+function objective(q){
+ let [o,a,b]=q,y=answer(q);
+ if(o==='×')return [a,a,`Ustaw ${a} równe rzędy po ${b}. Dodawaj po jednym rzędzie.`,'rzędy']
+ if(o===':')return [y,y,`Rozdaj ${a} świateł po równo na ${b} grup. Ile w każdej?`,'w grupie']
+ if(o==='?')return [10-a,10-a,'Zapełnij ramkę. Dołóż tylko tyle świateł, ile brakuje do 10.','dołóż']
+ if(a<20)return o==='+'?[10-a,Math.min(10-a,b),'Przenieś tyle świetlików z drugiej ramki, żeby pierwsza była pełna.','przenieś']:[a-10,a-10,'Zgaś najpierw światła poza pełną dziesiątką.','zgaś']
+ let u=a>=100?10:1;
+ return [1,1,o==='+'?`Zbierz 10 ${u===10?'sznurów w jedno okno':'kropek w jeden sznur'}.`:`Rozwiąż 1 sznur, żeby mieć dość kropek. W każdej chwili możesz go związać.`,'wymień']
+}
+function promptText(){
+ let [o,a,b]=cur,y=answer(cur),blank='□';
+ if(phase==='inverse')return o===':'?`${b} × ${y} = ${blank}`:`${y} : ${a} = ${blank}`;
+ if(phase==='operation')return id===9&&idx===5?'Co zrobisz po mnożeniu?':'Czego szukasz?'
+ if(o==='?')return `${a} + ${done?y:blank} = 10`
+ return `${a} ${o} ${b} = ${done?y:blank}`
+}
+function test(){
+ if(phase==='model')return objective(cur)[0]
+ if(phase==='inverse')return cur[0]===':'?cur[1]:cur[2]
+ return answer(cur)
+}
+function hint(){
+ let [o,a,b]=cur,y=answer(cur);
+ if(phase==='operation'){
+  if(o===':')return b===8&&a===56?'Rozdaj wszystkie kwiaty po równo. Ile kwiatów przypadnie na jeden wazon?':'Całość podziel między załogi po równo.'
+  if(o==='×')return 'Każda grupa ma tyle samo elementów. Które działanie zastępuje dodawanie jednakowych liczb?'
+  if(o==='?'||o==='−')return 'Nie szukasz całości. Co pozostaje, gdy od całości oddzielisz znaną część?'
+  return 'Wszystkie światła lub łódki tworzą teraz jedną większą całość. Połącz obie części.'
+ }
+ if(phase==='model'){
+   if(o===':')return `Masz teraz ${move*b} z ${a} lampek. ${move*b>a?'Zdejmij po jednej.':'Dołóż po jednej.'}`
+   if(o==='×')return `W każdym rzędzie są ${b} światła. Porównaj liczbę rzędów z ${a}.`
+   if(a>=20)return o==='−'?'Dotknij „Rozwiąż sznur”. Powstanie 10 luźnych kropek.':'Dotknij „Wymień 10”, aby połączyć elementy.'
+   return o==='−'?'Zwróć uwagę na drugą ramkę. Zgaś jej lampki.':'Spójrz na puste kratki. Ile jeszcze trzeba zapełnić?'
+ }
+ if(phase==='inverse')return o===':'?`W każdej grupie jest tyle samo. Złóż je z powrotem w całość.`:`Podziel światła na równe grupy. Ile mieści się w jednej?`
+ if(o==='?')return 'Policz puste miejsca. Pełna ramka ma 2 rzędy po 5.'
+ if(o==='×')return +trial===a+b?'Dodano liczbę rzędów i wielkość rzędu. Dodaj zamiast tego wszystkie jednakowe rzędy.':a>5?`Rozbij rzędy na 5 i ${a-5}. Oblicz 5 × ${b} oraz ${a-5} × ${b}. Dodaj wyniki.`:`Dodaj ${b} tyle razy, ile jest rzędów.`
+ if(o===':')return `${b} razy jaka liczba daje ${a}? Każdy rząd musi mieć tę samą długość.`
+ if(a<=10&&y<=10)return o==='+'?'Zaczynasz od niebieskich kropek. Dołóż pomarańczowe i policz wszystkie.':'Lampki z krzyżykiem już nie świecą. Policz tylko niebieskie.'
+ if(a<20)return o==='+'?`Najpierw dołóż do ${a} tyle, by dojść do 10. Ile zostanie z ${b}?`:`Najpierw odejdź od ${a} do 10. Ile jeszcze trzeba odjąć z ${b}?`
+ let unit=a>=100?100:10,rest=b%unit;
+ if(o==='−'&&a%unit<rest)return `Nie zmieniaj kolejności liczb. Zamień ${unit} na 10 mniejszych części.`
+ if(o==='+'&&+trial===y-unit)return `Sprawdź wymianę: po zebraniu 10 mniejszych części przybywa ${unit}.`
+ if(b<10)return `Do ${a} dołóż najpierw ${10-a%10}, żeby dojść do pełnej dziesiątki. Ile jeszcze brakuje?`
+ if(rest===b)return `Zamień ${a} na dziesiątki. Następnie ${o==='−'?'odejmij':'dodaj'} pełne dziesiątki (${b/10}) i sprawdź wymianę.`
+ if(!rest)return `Policz, ile pełnych ${unit===100?'setek':'dziesiątek'} ${o==='−'?'ubywa':'przybywa'}.`
+ return `Rozłóż ${b} na ${b-rest} i ${rest}. ${o==='−'?'Odejmuj':'Dodawaj'} po jednej części.`
+}
+function task(up=true,feedback=''){
+ const [o,a,b,story]=cur,goal=objective(cur),res=answer(cur),model=phase==='model',operation=phase==='operation',inverse=phase==='inverse';
+ const equation=promptText(),isSmall=a<20&&!mult(cur),isGrouped=!mult(cur)&&a>=20,playhead=done?steps.length-1:inverse?1:idx===0&&!table&&!model?Math.max(1,steps.length-3):(a<=10&&res<=10&&!mult(cur)&&o!=='?'&&frame?1:0);
+ const activeView=model?0:view;
+ let board,side;
+ if(operation){
+ board=`<div class="eyebrow">Najpierw wybierz działanie</div><div class="stage"><div class="big">${equation}</div>
+ <div class="tiles" style="margin-top:16px">${['+','−','×',':'].map((op,i)=>btn('op:'+i,op,wordOp===op?'pick':'',`style="font-size:1.5rem;min-width:52px" aria-label="${['Dodawanie','Odejmowanie','Mnożenie','Dzielenie'][i]}"`)).join('')}</div></div>`
+ side=`<h3>${id===9&&idx===5?'Najpierw znajdź liczbę świec: 6 × 7. Wybierz znak do drugiego kroku.':'Nie licz jeszcze. Wybierz znak, który pasuje do historii.'}</h3><p class="small">Sprawdź, co już wiesz i czego trzeba się dowiedzieć.</p>`
+ }else{
+ let info='';
+ if(model&&isGrouped&&move===0){let high=b-b%10;info=id===6?'2 okna i 5 sznurów to 250. Po dodaniu 5 sznurów masz już 10 sznurów. Zbierz je w okno.':o==='+'?`Po dodaniu ${high} i ${b-high} widać ${Math.floor(a/10)+high/10} sznury i ${a%10+b%10} kropek. Spakuj je.`:`Po odjęciu ${high} zostaje ${a-high}. Chcemy jeszcze odjąć ${b-high}.`}
+ if(model&&isGrouped&&move===1)info=o==='−'?`Teraz można odjąć ${b%10} kropek.`:'Wymiana gotowa. Odczytaj nowe grupy.';
+ if(model&&mult(cur)){info=o===':'?`Rozdzielono: ${move*b} z ${a}`:`Rzędów: ${move} z ${a}`}
+ const fullGrid=!model&&o==='×'&&!done,keepExchange=phase==='solve'&&idx===0&&!table&&id<9&&isGrouped&&activeView===0;
+ const draw=fullGrid&&activeView!==2?grid(cur,1,false,activeView===1):visual(cur,playhead,activeView,model||keepExchange);
+ let skipDrawing=!model&&!done&&!inverse&&!errors&&!table&&idx>0&&view===0&&frame===0;
+ if(table&&view===0&&!errors&&!done&&frame===0)skipDrawing=true;
+ board=`<div class="big">${equation}</div>${info?`<p class="small" style="margin-top:8px">${info}</p>`:''}
+ ${skipDrawing?`<div class="stage"><div class="actions">${btn('show','Pokaż rysunek')}</div></div>`:`<div class="stage">${draw}</div>`}
+ ${model?'':segments()}`
+ if(model){
+ const upLabel=isGrouped?(o==='−'?'Rozwiąż sznur':'Wymień 10'):o==='×'?'+ rząd':o===':'?'+ po 1':o==='−'?'Zgaś 1':'+ 1';
+ side=`<h3>${goal[2]}</h3><p class="small">Dotknij przycisku, by zmienić układ na rysunku.</p>
+ <div class="stepper">${btn('minus','↶','','aria-label="Cofnij jeden ruch" '+(!move?'disabled':''))}
+ <strong>${move}</strong>${btn('plus',upLabel,'',move>=goal[1]?'disabled':'')}</div>
+ ${btn('check','Sprawdź układ','go')}`
+ }else if(done){
+ const summary=o==='?'?`Do pełnej dziesiątki brakowało ${res}.`:o===':'?`${res} × ${b} = ${a}. Podział się zgadza.`:o==='×'?`${res} : ${a} = ${b}. Rzędy się zgadzają.`:`Sprawdzenie: ${res} ${o==='+'?'−':'+'} ${b} = ${a}.`;
+ side=`<div class="hint ok" role="status"><b>Światło zapalone!</b><br>${summary}</div>${btn('advance',idx+1===route.length?(table?'Wróć do ogrodu':'Zapal okno ›'):'Dalej ›','primary')}`
+ }else{
+ side=`<h3>${inverse?'Sprawdź wynik działaniem odwrotnym.':o==='?'?'Ile świateł brakuje do 10?':story?'Oblicz i wpisz odpowiedź.':o===':'?'Ile w jednej grupie?':o==='×'?'Ile świateł jest razem?':'Jaki jest wynik?'}</h3>
+ <div class="answer"><input id="number" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" placeholder="?" value="${trial}" aria-label="Twój wynik">${btn('check','Sprawdź','go')}</div>
+ <div class="keys">${n(10,i=>btn('digit:'+(i+1)%10,(i+1)%10))}${btn('erase','⌫','small','aria-label="Usuń cyfrę"')}${btn('clear','Wyczyść','small')}</div>`
+ }
+ }
+ render(`<section class="sheet">${head()}${story?`<p class="story">${story}</p>`:''}<div class="playgrid"><div class="board">${board}</div>
+ <div class="controls">${feedback?`<div class="hint ${done?'ok':''}" role="status">${feedback}</div>`:''}${side}
+ ${done||operation?'':btn('help','▶ Pokaż krok po kroku')}${idx&& !table&&id!==9&&!done?btn('startOver','Powtórz pokaz z początku','small'):''}</div></div></section>`,up)
+}
+function check(){
+ if(done||phase==='operation')return
+ if(phase!=='model'&&trial===''){task(false,'Wpisz liczbę lub użyj klawiszy poniżej.');return}
+ if((phase==='model'?move:Number(trial))!==test()){
+  errors++;let msg=hint();if(phase!=='model')trial='';frame=1;
+  task(false,msg);return
+ }
+ if(phase==='model'){phase='solve';trial='';frame=1;view=0;errors=0;task(false,'Układ gotowy. Teraz zapisz wynik całego działania.');return}
+ if(phase==='solve'&&mult(cur)&&(!table||idx===route.length-1)){
+  phase='inverse';trial='';frame=1;view=0;errors=0;task(false,'Wynik pasuje. Sprawdź go jeszcze w drugą stronę.');return}
+ done=true;errors=0;phase='complete';
+ if(cur[0]==='×'){let k=cur[1]+'x'+cur[2];if(!saved.facts.includes(k))saved.facts.push(k)}
+ if(!table&&idx+1<route.length)saved.resume[id]={idx:idx+1}
+ if(!table&&idx===route.length-1){if(!won(id))saved.won.push(id);delete saved.resume[id]}
+ persist();task(false)
+}
+function advance(){
+ if(!done)return;
+ idx++;if(idx<route.length){newTask();return}
+ if(table){tables();return}
+ pause();mode='finish';let next=pending();
+ render(`<div class="sheet solved"><div class="eyebrow">${badge(id)} • ${route.length} / ${route.length} wyzwań</div><h2>${total()===9?'Cała wyspa znów świeci!':'Kolejne okno świeci!'}</h2>${scene()}
+ <p>${total()===9?'Dzięki tobie szop odnalazł port. W ogrodzie wciąż możesz ćwiczyć mnożenie.':`Szop widzi już ${total()} z 9 świateł. Następna wyprawa: ${missions[next-1][0]}.`}</p>
+ <div class="actions">${next?btn('enter:'+next,'Płyń dalej ›','primary'):btn('tables','Do ogrodu ›','primary')}${btn('home','Zobacz mapę')}${btn('again','Zagraj jeszcze raz')}</div></div>`)
+}
+function act(a,k){
+ if(a==='read'){read();return}
+ if(window.speechSynthesis)window.speechSynthesis.cancel()
+ switch(a){
+  case 'home':home();break;
+  case 'tables':tables();break;
+  case 'table':startTable(k);break;
+  case 'enter':enter(k);break;
+  case 'again':enter(id,true);break;
+  case 'view':view=k;if(mode==='lesson'){pause();lesson(false)}else{frame=1;task(false)}break;
+  case 'show':frame=1;task(false);break;
+  case 'help':movie={cur,phase,view,frame,steps};mode='lesson';phase='help';frame=0;view=0;lesson();break;
+  case 'startOver':movie={cur,phase,view,frame,steps};cur=route[0];steps=bundle(cur);mode='lesson';phase='help';frame=0;view=0;lesson();break;
+  case 'return':
+   pause();if(phase==='intro')newTask();else{({cur,phase,view,frame,steps}=movie);mode='practice';movie=null;task()}break;
+  case 'movie':play();break;
+  case 'prev':case 'next':pause();frame=Math.max(0,Math.min(steps.length-1,frame+(a==='next'?1:-1)));lesson(false);break;
+  case 'plus':case 'minus':move=Math.max(0,Math.min(objective(cur)[1],move+(a==='plus'?1:-1)));task(false);break;
+  case 'op':
+   wordOp=['+','−','×',':'][k];
+   if(wordOp===cur[0]||(cur[0]==='?'&&(wordOp==='−'||wordOp==='+'))){phase='solve';errors=0;task(false,cur[0]==='?'?'Możesz odjąć zajęte miejsca od 10 albo uzupełnić liczbę do 10.':'To działanie pasuje. Teraz znajdź wynik.')}
+   else{errors++;task(false,hint())}
+   break;
+  case 'digit':case 'erase':case 'clear':
+   trial=a==='digit'?(trial+k).slice(0,4):a==='erase'?trial.slice(0,-1):'';
+   document.getElementById('number').value=trial;break;
+  case 'check':check();break;
+  case 'advance':advance();break;
+ }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;let [a,k]=b.dataset.act.split(':');act(a,Number(k))});
+document.addEventListener('input',e=>{if(e.target.id==='number')trial=e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,4)});
+document.addEventListener('keydown',e=>{if(e.target.id==='number'&&e.key==='Enter'){e.preventDefault();check()}});
+window.addEventListener('pagehide',()=>{pause();if(window.speechSynthesis)window.speechSynthesis.cancel()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&mode==='lesson')lesson(false)});
+home();
+</script>
+</body>
+</html>

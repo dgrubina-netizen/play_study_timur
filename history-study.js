@@ -159,6 +159,7 @@ function archivePick(i){
 function archiveAdvance(){
   study.round++;
   if(study.round<archiveRounds.length){archiveRound();return;}
+  portalSave('legacy',{solved:archiveRounds.length,mistakes:study.mistakes});
   screen.innerHTML='<div class="bar">'+studyBtn('menu','← Archiwum','ghost')+'</div><section class="panel"><div class="eyebrow">'+archiveRounds.length+' dowodów zebranych</div><h2 tabindex="-1">Sprawa rozwiązana</h2><p>Nietrafione próby: '+study.mistakes+'. Czas sprawdzić, co potrafisz odtworzyć bez podpowiedzi.</p><div class="actions next">'+studyBtn('play','Zagraj ponownie')+studyBtn('exam','Próbny sprawdzian →','primary')+'</div></section>';
   studyFocus();
 }

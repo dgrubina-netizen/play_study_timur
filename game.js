@@ -269,6 +269,7 @@ function answer(value){
 }
 function finish(){
   const g=game;
+  portalSave(g.mode==='history'?'timeline':'radar',{score:g.score,total:g.deck.length});
   const isHistory=g.mode==='history';
   const total=g.deck.length;
   screen.innerHTML='<div class="bar"><button class="ghost" data-home>← Menu</button></div><section class="panel"><div class="eyebrow">Koniec misji</div><h2 tabindex="-1">Twój wynik</h2><div class="big">'+g.score+' / '+total+'</div>'+
