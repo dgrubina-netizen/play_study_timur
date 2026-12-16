@@ -34,142 +34,143 @@ blockquote{border-radius:4px 14px 14px 4px;margin:16px 0;border-left:5px solid v
 select{display:block;width:100%;margin-top:7px;background:#081c28;white-space:normal;padding-right:24px}
 .good,.answer.good{border-color:#65dfb8;background:#123d38}.bad,.answer.bad{border-color:#ffab8b;background:#482d2b}.bad span,.warn{color:#ffb295}.ok{color:var(--a)}
 #feedback{margin-top:14px;padding-top:16px;border-top:1px solid #40646d}.foot{margin-top:18px}ul{padding-left:1.35em}li{margin-bottom:9px}
+.study-map{margin:14px 0}.study-map svg{display:block;width:100%;max-width:580px;border-radius:12px}.study-map figcaption{margin-top:8px;font-size:.92rem;color:var(--muted)}
+textarea{display:block;width:100%;resize:vertical;font:inherit;color:inherit;background:#081c28;border:1px solid #39616c;border-radius:12px;padding:12px;margin:12px 0}
 @media(max-width:640px){.hero{grid-template-columns:1fr}.hero svg{display:none}.steps{grid-template-columns:1fr}.row,.foot,nav{gap:8px}.hero h1{font-size:clamp(2.1rem,10vw,3rem)}header{font-size:.86rem}body{font-size:16px}.step{padding:14px}.box{padding:15px}.hero button{padding:10px 13px}.answer{gap:9px}}
 </style>
 <main><header><a href="./">← Portal Timura</a><span>Historia · Klasa 7</span></header>
 <div id="app"></div><div id="status"></div>
 <footer><details><summary>Zakres i źródła</summary>
-Autorskie opracowanie do nauki z „Wczoraj i dziś 7”. Zakres: przyczyny, przebieg i region, uwłaszczenie w trzech zaborach, represje. Daty w kalendarzu gregoriańskim.
-<a href="https://eli.gov.pl/api/acts/DU/2024/996/text.html">Podstawa programowa · historia, szkoła podstawowa, XXI.1–4</a>
-<a href="https://zpe.gov.pl/a/geneza-powstania-styczniowego/D13MRJN3L">ZPE · Geneza powstania</a>
-<a href="https://zpe.gov.pl/a/przeczytaj/D18GeG2j1">ZPE · Manifest i przebieg powstania</a>
-<a href="https://agad.gov.pl/J63/">Archiwum Główne Akt Dawnych · postacie i dokumenty</a>
-<a href="https://zpe.gov.pl/a/przeczytaj/D1FeWkHbN">ZPE · Uwłaszczenie chłopów pod zaborami</a>
-<a href="https://zpe.gov.pl/a/przeczytaj/DnEUgMmvy">ZPE · Represje i likwidacja odrębności Królestwa</a>
-<a href="https://www.szczecin.ap.gov.pl/pl/powstanie-styczniowe-1863-z-perspektywy-wladz-pruskiego-pomorza">Archiwum Państwowe w Szczecinie · perspektywa pruskiego Pomorza</a>
+Autorskie opracowanie do lekcji „Powstanie styczniowe” z podręcznika „Wczoraj i dziś 7”, s. 100–105. Schemat mapy i objaśnienia przygotowano na podstawie tych stron.
 </details></footer></main>
 <script>
 'use strict';
 const poster = '<svg aria-hidden="true" viewBox="0 0 320 284"><defs><pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" fill="none" stroke="#90e5da" opacity=".18"/></pattern><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff5dc"/><stop offset="1" stop-color="#d5ba85"/></linearGradient></defs><rect width="320" height="284" fill="url(#grid)"/><circle cx="158" cy="142" r="128" fill="none" stroke="#84ded2" stroke-dasharray="3 7"/><g transform="rotate(10 160 140)"><rect x="77" y="33" width="182" height="225" rx="3" fill="#061b26" stroke="#a9d6c6"/><path d="M93 33V257M251 38V252" stroke="#6b9494"/></g><g transform="rotate(-9 160 140)"><path d="M60 26H219L249 56V250H60Z" fill="url(#paper)"/><path d="M219 26V56H249" fill="#c1a56f"/><path d="M77 67H231M77 126H231M77 132H231M77 218H180" stroke="#695632"/><text x="155" y="56" text-anchor="middle" fill="#5c4d34" font-size="12" font-family="serif" letter-spacing="3">22 STYCZNIA</text><text x="154" y="115" text-anchor="middle" font-size="60" font-family="Georgia,serif" font-weight="bold" fill="#2f3736">1863</text><path d="M78 151H225M78 159H224M78 167H215M78 175H220M78 183H179M78 191H170" stroke="#776342" opacity=".75" stroke-width="2"/><circle cx="214" cy="212" r="33" fill="#982d28"/><circle cx="214" cy="212" r="27" stroke="#f4976d" stroke-width="2" fill="none"/><text x="214" y="218" font-size="20" text-anchor="middle" font-family="Georgia,serif" fill="#ffcaa1">RN</text></g></svg>';
 
-const quote = '„[…] bez różnicy wiary i rodu, pochodzenia i stanu, wolnymi i równymi obywatelami kraju.”';
-const source = '<blockquote>'+quote+'<cite>Manifest Tymczasowego Rządu Narodowego, 22 stycznia 1863 r. · fragment</cite></blockquote>';
-const lessons=[
-['Przed wybuchem','Dlaczego właśnie styczeń?',[
-['Co narastało przez lata?', 'Po klęsce powstania listopadowego car ograniczył odrębność Królestwa Polskiego. Królestwo nadal zależało od Rosji. Wielu Polaków chciało odzyskać niepodległość. To <b>przyczyna pośrednia</b>: tłumaczy, dlaczego narastał sprzeciw, ale nie wyjaśnia jeszcze daty wybuchu.'],
-['Nadzieja i rozczarowanie','Po przegranej przez Rosję wojnie krymskiej (1853–1856) car Aleksander II złagodził część ograniczeń. To <b>odwilż posewastopolska</b>. W Warszawie odbywały się nabożeństwa i manifestacje patriotyczne. W 1861 r. władze rosyjskie krwawo tłumiły protesty, a jesienią wprowadziły stan wojenny. Coraz więcej osób działało w konspiracji, czyli w tajnych organizacjach.'],
-['Jak reforma mogła przyspieszyć bunt?','Aleksander Wielopolski, naczelnik rządu cywilnego Królestwa, chciał uzyskać reformy w porozumieniu z carem. Popierał m.in. rozwój polskiego szkolnictwa, ale sprzeciwiał się powstaniu. Z jego inicjatywy władze zarządziły <b>brankę</b>: nadzwyczajny przymusowy pobór do armii rosyjskiej. Na listach znaleźli się młodzi ludzie podejrzewani o działalność spiskową.'],
-['Skutek odwrotny do zamierzonego','Branka w Warszawie w styczniu 1863 r. miała rozbić konspirację. W obawie przed utratą ludzi organizatorzy przyspieszyli wystąpienie mimo niepełnych przygotowań. To <b>przyczyna bezpośrednia</b>. Powstanie wybuchło <b>22 stycznia 1863 r.</b>']
-],'Czy bez branki zniknęłyby powody do buntu?','Nie. Zniknąłby bezpośredni bodziec do rozpoczęcia powstania w styczniu, ale pozostałyby zależność od Rosji i pamięć o represjach. Nie wiemy, kiedy wówczas doszłoby do wybuchu.'],
-['Spór o drogę do wolności','Czerwoni, biali i ugoda',[
-['Czerwoni: działać szybko','Wśród czerwonych ważną rolę odgrywali studenci, młoda inteligencja i rzemieślnicy. Przygotowywali bliskie powstanie, chcieli szerokiego udziału ludności oraz uwłaszczenia chłopów. Ich ośrodkiem kierowniczym był <b>Komitet Centralny Narodowy (KCN)</b>.'],
-['Biali: najpierw przygotowania','W tym środowisku było wielu ziemian i zamożnych mieszczan. Chcieli niepodległości, ale obawiali się przedwczesnego zrywu. Liczyli na pracę nad gospodarką i oświatą oraz wsparcie dyplomatyczne Zachodu. Byli ostrożniejsi w sprawie reform wsi. <b>W marcu 1863 r.</b> biali przyłączyli się do trwającego powstania.'],
-['Nie każdy przeciwnik szybkiego zrywu był „białym”','Wielopolski stawiał na porozumienie z carem i reformy w granicach imperium. To postawa <b>ugodowa</b>. Biali chcieli niepodległości, lecz inaczej oceniali moment rozpoczęcia walki niż czerwoni. Nazwy obozów nie oznaczają kolorów mundurów.']
-],'Kto mógł nie poprzeć powstania w styczniu, a dołączyć w marcu? Wyjaśnij bez podawania samej nazwy.','Biali uznawali wybuch za przedwczesny, lecz podzielali cel niepodległościowy. Gdy powstanie już trwało, postanowili je poprzeć.'],
-['Manifest i państwo podziemne','Jak czytać dokument z 1863 r.?',[
-['Kto przemawia?', '22 stycznia KCN wystąpił jako <b>Tymczasowy Rząd Narodowy</b>. W manifeście wezwał do walki o niepodległość i ogłosił równość obywateli.'+source+'<b>Stan</b> oznacza tu pozycję w dawnym podziale społeczeństwa, np. przynależność do szlachty lub chłopstwa. Dokument pokazuje zamiary autorów. Nie mierzy poparcia ludności.'],
-['Równość a własność ziemi','Wydane tego samego dnia <b>dekrety uwłaszczeniowe</b> przyznawały chłopom na własność użytkowane gospodarstwa. Dotychczasowi właściciele mieli otrzymać odszkodowanie od państwa. Bezrolnym uczestnikom walki obiecano nadział ziemi. Rząd chciał związać sprawę niepodległości z poprawą losu wsi. Wprowadzenie zasad w życie zależało od faktycznej władzy w terenie.'],
-['Skąd nazwa „państwo podziemne”?','Rząd Narodowy działał w tajemnicy, bez jawnej stolicy i uznanych granic. Miał miejscowe władze, pobierał podatki, wydawał prasę i zarządzenia, organizował pocztę oraz sądy. Pieczęć na dokumencie pozwalała rozpoznać decyzję rządu. Ludzie stosowali się do niej, choć nie znali nazwisk jego członków.']
-],'Masz manifest oraz pokwitowanie podatku. Który dokument lepiej dowodzi, że podziemne państwo działało w praktyce?','Pokwitowanie poświadcza konkretne działanie administracji. Manifest lepiej pokazuje cele i wartości rządu. Żaden z tych dokumentów nie dowodzi, że wszyscy popierali powstanie.'],
-['Zasięg i udział ludności','Królestwo, Litwa i Pomorze',[
-['Gdzie toczyło się powstanie?', 'Głównym obszarem było <b>Królestwo Polskie</b>. Zryw objął też ziemie dawnego Wielkiego Księstwa Litewskiego, m.in. tereny dzisiejszej Litwy i Białorusi, oraz w mniejszym stopniu część ziem ukraińskich. Na ziemiach litewsko-białoruskich działał m.in. Konstanty Kalinowski. Ówczesnych granic nie można utożsamiać z dzisiejszymi.'],
-['Dlaczego nazywamy je partyzanckim?', 'W przeciwieństwie do powstania listopadowego w 1863 r. Polacy nie dysponowali własną regularną armią Królestwa. Istniały rozproszone oddziały ochotnicze, nie było ciągłej linii frontu. Taki charakter walk nazywamy <b>partyzanckim</b>. Pamiętaj przykłady: Małogoszcz i Grochowiska w 1863 r.'],
-['Pomorze Gdańskie: pomoc to nie mapa walk','Gdańsk i okolice należały do Prus. Mimo niechęci władz pruskich część mieszkańców Pomorza zbierała pieniądze, a ochotnicy dołączali do powstania poza regionem. Informacja o miejscu pochodzenia uczestnika nie mówi jeszcze, gdzie walczył.'],
-['Kto uczestniczył poza oddziałami?', 'Kobiety m.in. opiekowały się rannymi, prowadziły zbiórki i działały w organizacjach społecznych. Henryka Pustowójtówna była adiutantką Mariana Langiewicza. Część chłopów wsparła zryw, inni nie ufali obietnicom lub bali się represji. W żadnej grupie nie było jednej postawy.']
-],'Jak odpowiedzieć na zdanie: „Skoro Gdańsk był w Prusach, mieszkańcy Pomorza nie mieli z powstaniem nic wspólnego”?','Granica oddzielała Pomorze od głównego obszaru walk, ale nie wykluczała pomocy finansowej i udziału ochotników. Trzeba odróżnić działania mieszkańców od polityki władz pruskich.'],
-['Kierownictwo i upadek','Kto podejmował decyzje?',[
-['Trzy nazwiska nie oznaczają trzech kolejnych miesięcy','<b>Dyktator powstania</b> to osoba, której powierzono szczególną władzę nad zrywem. Pierwszym był Ludwik Mierosławski, który krótko dowodził w lutym 1863 r. W marcu na krótko dyktaturę objął Marian Langiewicz. Pomiędzy okresami dyktatury powstaniem kierowały władze zbiorowe.'],
-['Romuald Traugutt','Od października 1863 r. jako ostatni dyktator skupił w swoim ręku kierownictwo powstania. Dążył do uporządkowania organizacji i egzekwowania dekretów uwłaszczeniowych. W kwietniu 1864 r. władze rosyjskie go aresztowały; <b>5 sierpnia 1864 r.</b> został stracony w Warszawie.'],
-['Czego zabrakło?', 'Rosja miała znacznie większe zasoby i regularną armię. Przygotowania skróciła branka. Wsparcie wsi było nierównomierne. Wielka Brytania, Francja i Austria wystąpiły dyplomatycznie, lecz nie przyszły z pomocą wojskową. Prusy współpracowały z Rosją. Niepowodzenia nie wyjaśnia jedna przyczyna.'],
-['1864 czy 1865?', 'Zwykle podajemy lata <b>1863–1864</b>, bo w 1864 r. załamały się centralne władze powstańcze i wygasła większość walk. Na Podlasiu oddział księdza Stanisława Brzóski przetrwał do 1865 r. Wyjątek nie unieważnia szkolnej daty końcowej.']
-],'Czy stwierdzenie „Zachód poparł Polaków” wystarczy na sprawdzianie?', 'Trzeba określić rodzaj wsparcia: były protesty i noty dyplomatyczne, ale nie interwencja wojskowa. To ważne, bo nie zmieniły zasadniczej przewagi Rosji.'],
-['Wieś pod trzema zaborami','Kto i kiedy dał ziemię?',[
-['Trzy różne pojęcia','<b>Poddaństwo osobiste</b> ograniczało wolność chłopa. <b>Pańszczyzna</b> to obowiązek pracy na rzecz pana. <b>Uwłaszczenie</b> oznacza przejście użytkowanej ziemi na własność chłopa. Zniesienie obowiązku pracy samo w sobie nie jest jeszcze aktem własności.'],
-['Zabór pruski · stopniowo', 'Proces rozpoczął się na początku XIX w. W Prusach ważnym etapem był edykt z 1811 r., a w Wielkopolsce regulacje z <b>1823 r.</b> Początkowo korzystali głównie zamożniejsi gospodarze. Za uzyskanie własności płacili m.in. pieniędzmi albo częścią gruntu.'],
-['Zabór austriacki · 1848','W Galicji w czasie <b>Wiosny Ludów</b> zniesiono pańszczyznę, a chłopi uzyskali własność użytkowanych gospodarstw. Reformę ogłosiły władze austriackie. Ziemianom przewidziano odszkodowanie.'],
-['Zabór rosyjski · dwie władze, dwa akty','Reforma Aleksandra II z 1861 r. w Cesarstwie Rosyjskim nie objęła wtedy Królestwa Polskiego. W Królestwie najpierw powstańcy ogłosili dekrety <b>22 stycznia 1863 r.</b> Potem car Aleksander II wydał własne ukazy <b>2 marca 1864 r.</b> Nadały one chłopom własność użytkowanej ziemi i zniosły powinności wobec dworu. Odszkodowania finansowano m.in. z podatku gruntowego.'],
-['Po co carowi reforma podczas powstania?', 'Rząd powstańczy chciał pozyskać wieś. Car chciał osłabić jej związek z powstaniem i wpływy ziemiaństwa. Ukazy carskie mogła egzekwować administracja imperium. Dlatego nie wolno zamieniać dat, autorów ani celów tych dokumentów.']
-],'W 1863 r. ziemię przyznał rząd powstańczy. Dlaczego podręcznik podaje również 1864 r.?','W styczniu 1863 r. dekrety ogłosiły władze powstania. W marcu 1864 r. car wprowadził w Królestwie własną reformę, którą jego administracja mogła wykonać na szeroką skalę.'],
-['Życie po klęsce','Kara, rusyfikacja i pamięć',[
-['Ludzie i majątki','Rosyjskie władze stosowały <b>represje</b>, czyli działania odwetowe: wyroki śmierci, więzienie, zesłania w głąb imperium, w tym na Syberię, oraz konfiskaty majątków. <b>Konfiskata</b> to przymusowe odebranie własności. Część uczestników udała się na emigrację.'],
-['Instytucje i język','W kolejnych latach Rosja likwidowała resztki odrębności administracyjnej Królestwa. Upowszechniała się nazwa <b>Kraj Przywiślański</b>. Nasilała się <b>rusyfikacja</b>: narzucanie języka rosyjskiego w urzędach i szkołach. Władze zamykały też wiele klasztorów. Były to procesy, a nie zmiany wprowadzone jednego dnia.'],
-['Jak reagowało społeczeństwo?', 'Po klęsce wiele osób postawiło na rozwój gospodarki i współpracę grup społecznych (<b>praca organiczna</b>) oraz edukację najuboższych (<b>praca u podstaw</b>). Te działania nie oznaczały zapomnienia o niepodległości. Pamięć o powstaniu przetrwała m.in. w rodzinach, literaturze i sztuce.'],
-['Nie wszystko, co wydarzyło się później, było karą','Zesłanie uczestnika to represja osobista. Nakaz rosyjskiego w szkole to polityka rusyfikacji. Praca u podstaw to odpowiedź społeczeństwa. A ukazy uwłaszczeniowe wydano jeszcze podczas powstania.']
-],'Podaj dwa skutki klęski na różnych poziomach: dla rodziny i dla szkoły.', 'Rodzina powstańca mogła stracić majątek lub zostać rozdzielona wskutek zesłania. W szkole coraz więcej przedmiotów trzeba było poznawać po rosyjsku.']
+const quote = (words, label) => '<blockquote>'+words+'<cite>'+label+'</cite></blockquote>';
+const manifest = quote(
+  '„[…] bez różnicy wiary i rodu, pochodzenia i stanu, wolnymi i równymi obywatelami kraju.”<br>„Do broni więc, Narodzie Polski, Litwy i Rusi, do broni!”',
+  'Manifest z 22 stycznia 1863 r. · dwa fragmenty przytoczone na s. 103'
+);
+const landSource = quote(
+  'Władze powstańcze ogłaszają, że ziemia użytkowana dotąd na prawach czynszu lub pańszczyzny ma stać się własnością chłopów. Dotychczasowi właściciele mają dostać odszkodowanie z funduszy państwa.',
+  'Manifest z 22 stycznia 1863 r. · parafraza fragmentu ze s. 103'
+);
+const landComparison = quote(
+  'A · 22 I 1863. Władze powstania ogłaszają przekazanie użytkowanej ziemi chłopom na własność.<br><br>B · 2 III 1864. Car Aleksander II wydaje ukaz o uwłaszczeniu chłopów w Królestwie Polskim.',
+  'Dwie decyzje w sprawie ziemi · opracowanie na podstawie s. 103 i 105'
+);
+const map = `
+<figure class="study-map">
+<svg viewBox="0 0 580 390" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Powstanie styczniowe · schemat do ćwiczeń</title>
+  <desc id="map-desc">Królestwo Polskie wyróżniono obrysem. Na zachodzie są Prusy, na południu Galicja, a na północnym wschodzie Litwa i na wschodzie ziemie białoruskie pod władzą cara. Strzałki biegną z Prus i Galicji do Królestwa. Bitwy i potyczki oznaczono krzyżykami.</desc>
+  <defs><marker id="map-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#9b451f"/></marker></defs>
+  <rect width="580" height="390" fill="#cfe0bd"/>
+  <path d="M0 0H415L382 74 343 78 310 116 262 121 201 150 178 215 210 285 165 347 0 333Z" fill="#abc7df" stroke="#516171" stroke-width="2"/>
+  <path d="M0 333L165 347 210 285 248 311 293 329 370 303 426 271 487 281 530 337 580 348V390H0Z" fill="#f3d9a1" stroke="#726149" stroke-width="2"/>
+  <path d="M178 215L201 150 262 121 310 116 343 78 382 74 399 131 385 171 427 199 434 242 487 281 426 271 370 303 293 329 248 311 210 285Z" fill="#f4efcb" stroke="#9e4147" stroke-width="3"/>
+  <g fill="#283a44" font-size="18" font-weight="700">
+    <text x="64" y="46">PRUSY</text><text x="453" y="51">LITWA</text><text x="456" y="161">ZIEMIE</text><text x="456" y="183">BIAŁORUSKIE</text>
+    <text x="63" y="373">GALICJA (AUSTRIA)</text><text x="213" y="172">KRÓLESTWO</text><text x="222" y="192">POLSKIE</text>
+  </g>
+  <g fill="none" stroke="#9b451f" stroke-width="3" marker-end="url(#map-arrow)"><path d="M114 216l71 18"/><path d="M310 358l14-42"/></g>
+  <g fill="#172c35" font-size="17" font-weight="650">
+    <text x="138" y="99">Gdańsk</text><circle cx="163" cy="111" r="4"/>
+    <text x="212" y="227">Warszawa</text><circle cx="302" cy="222" r="4"/>
+    <text x="245" y="349">Kraków</text><circle cx="260" cy="332" r="4"/>
+    <text x="473" y="76">Wilno</text><circle cx="464" cy="72" r="4"/>
+    <text x="352" y="214">× Węgrów</text><text x="374" y="239">Podlasie</text>
+    <text x="220" y="267">× Małogoszcz</text><text x="284" y="300">× Staszów</text><text x="347" y="271">× Żyrzyn</text>
+  </g>
+</svg>
+<figcaption><strong>Legenda</strong> Czerwony obrys · Królestwo Polskie. Krzyżyk · bitwa lub potyczka. Strzałka · kierunek dostaw broni. Schemat orientacyjny na podstawie mapy ze s. 103.</figcaption>
+</figure>`;
+
+const lessons = [
+['Ziemie polskie przed powstaniem', 'Co zmieniło się w trzech zaborach?', [
+  ['Zabór pruski · praca organiczna', 'Po klęsce powstania listopadowego i represjach część Polaków odsunęła się od konspiracji. W Wielkopolsce uwłaszczenie chłopów sprzyjało rozwojowi gospodarki. Działacze traktowali społeczeństwo jak organizm, w którym wszystkie grupy są od siebie zależne. <b>Praca organiczna</b> oznaczała regularną współpracę na rzecz gospodarki, oświaty i kultury.'],
+  ['Trzy przykłady z Wielkopolski', '<b>Dezydery Chłapowski</b> upowszechniał nowoczesne rolnictwo. <b>Karol Marcinkowski</b> współtworzył Bazar w Poznaniu, gdzie działały polskie firmy, sklepy i kluby. <b>Hipolit Cegielski</b> założył fabrykę maszyn rolniczych. Każdy wzmacniał inną część życia społecznego.'],
+  ['Zabór rosyjski · odwilż posewastopolska', 'Po przegranej w wojnie krymskiej (1853–1856) car <b>Aleksander II</b> złagodził represje wobec Polaków i zniósł stan wojenny. W Warszawie powstała Akademia Medyko-Chirurgiczna. <b>Towarzystwo Rolnicze</b> stało się nieoficjalnym przedstawicielstwem społeczeństwa Królestwa Polskiego. Rozwijała się aktywność publiczna, choć polityczne postulaty Polaków wciąż pozostawały niespełnione.'],
+  ['Zabór austriacki · Galicja', 'Na początku rządów Franciszek Józef I zaostrzył politykę wobec Polaków. Z czasem nastąpiło złagodzenie. Namiestnik <b>Agenor Gołuchowski</b> rozpoczął polonizację urzędów, w których stanowiska zaczęli obejmować Polacy. Życie naukowe i kulturalne rozwijało się we Lwowie i Krakowie.']
+], 'Podaj przykład pracy organicznej i wyjaśnij, jak przynosiła korzyść szerszej grupie ludzi.', 'Cegielski produkował maszyny rolnicze, które wspierały unowocześnianie gospodarstw. Bazar Marcinkowskiego łączył polskie firmy i dawał mieszkańcom miejsce spotkań. Wystarczy jeden przykład z wyjaśnieniem.'],
+['Rewolucja moralna i spór polityczny', 'Jak narastał sprzeciw wobec władz?', [
+  ['Rewolucja moralna', 'Od 1860 r. Polacy publicznie pokazywali przywiązanie do ojczyzny. Organizowali manifestacje i nabożeństwa, śpiewali pieśni patriotyczne i nosili biżuterię z symbolami narodowymi. Pierwszą manifestację podręcznik wiąże z pogrzebem wdowy po generale Józefie Sowińskim. Te formy mobilizacji nazywano <b>rewolucją moralną</b>.'],
+  ['8 kwietnia 1861 r. · plac Zamkowy', 'Po rozwiązaniu Towarzystwa Rolniczego z inicjatywy Aleksandra Wielopolskiego mieszkańcy Warszawy wyszli na plac Zamkowy. Wojsko carskie otworzyło ogień do demonstrantów. Według podręcznika zginęło ponad 100 osób. Władze ponownie wprowadziły stan wojenny i zakazały zgromadzeń, a życie patriotyczne skupiło się wokół kościołów.'],
+  ['Czerwoni', 'Chcieli szybko rozpocząć powstanie, opowiadali się za zmianami demokratycznymi i uwłaszczeniem chłopów. Od 1861 r. budowali organizacje spiskowe. Jednym z ważnych działaczy był <b>Jarosław Dąbrowski</b>.'],
+  ['Biali', 'Chcieli najpierw przygotować powstanie i uzyskać pomoc Wielkiej Brytanii i Francji. Przewidywali uwłaszczenie po wypłacie odszkodowań właścicielom ziemskim. Wśród ich przywódców byli <b>Andrzej Zamoyski</b> i <b>Leopold Kronenberg</b>. Później dołączyli do walk.']
+], 'Porównaj czerwonych i białych w dwóch sprawach: moment rozpoczęcia walki i uwłaszczenie.', 'Czerwoni chcieli szybko walczyć i uważali uwłaszczenie za konieczne. Biali uzależniali wybuch od przygotowań i pomocy Zachodu, a uwłaszczenie wiązali z wcześniejszą wypłatą odszkodowań ziemianom.'],
+['Wielopolski, branka i wybuch', 'Dlaczego powstanie wybuchło w styczniu?', [
+  ['Polityka ugody', '<b>Aleksander Wielopolski</b> liczył na odzyskanie części samodzielności Królestwa dzięki współpracy z carem. W 1862 r. stanął na czele rządu Królestwa Polskiego. Wprowadzał reformy, m.in. równouprawnienie Żydów, zamianę pańszczyzny na czynsz i rozwój polskojęzycznej oświaty, której przykładem była Szkoła Główna Warszawska. Sprzeciwiał się konspiracji i zrywowi.'],
+  ['Branka · przyczyna bezpośrednia', 'Władze carskie z inicjatywy Wielopolskiego zarządziły <b>brankę</b>, czyli nadzwyczajny przymusowy pobór do armii rosyjskiej. Miał uderzyć w środowisko spiskowe, zwłaszcza w patriotyczną młodzież. Część zagrożonych ukryła się w lasach. Czerwoni przyspieszyli decyzję o rozpoczęciu walk. Powstanie wybuchło <b>22 stycznia 1863 r.</b>'],
+  ['Warunki startu', 'Powstańcom brakowało broni i przygotowania. Słabo układała się współpraca z działaczami na emigracji, a zima utrudniała działania małych oddziałów. Strona carska dysponowała w Królestwie ok. 100 tys. dobrze wyszkolonych i uzbrojonych żołnierzy.']
+], 'Wyjaśnij w dwóch zdaniach, dlaczego branka przyspieszyła powstanie. Dodaj jedną wcześniejszą przyczynę narastania sprzeciwu.', 'Pobór zagrażał członkom konspiracji, więc czerwoni zdecydowali się wystąpić, zanim stracą kolejnych ludzi. Sprzeciw narastał wcześniej m.in. z powodu represji i rosnących dążeń niepodległościowych.'],
+['Manifest i państwo podziemne', 'Co obiecały władze powstania?', [
+  ['Kto pisał i do kogo?', 'Komitet Centralny Narodowy (KCN) wystąpił w roli Tymczasowego Rządu Narodowego. W manifeście z <b>22 stycznia 1863 r.</b> ogłosił równość obywateli i wezwał do walki narody Polski, Litwy i Rusi. Słowo <b>stan</b> oznacza tu pozycję w dawnym podziale społeczeństwa, np. przynależność do szlachty lub chłopstwa.'+manifest],
+  ['Jak rozwiązano sprawę chłopską w dokumencie?', '<b>Uwłaszczenie</b> oznaczało uzyskanie prawa własności do użytkowanej ziemi. <b>Pańszczyzna</b> była obowiązkiem pracy na rzecz właściciela majątku, a <b>czynsz</b> był opłatą za użytkowanie ziemi. Władze chciały pozyskać poparcie chłopów. Sam tekst pozwala ustalić, co ogłoszono. Aby sprawdzić wykonanie decyzji w konkretnej wsi, potrzebny byłby np. rejestr własności.'+landSource],
+  ['Jak działało konspiracyjne państwo?', 'Rząd Narodowy kierował z Warszawy siecią działającą w tajemnicy. Powstańcy mieli pocztę, służbę dyplomatyczną i instytucje finansowe oraz wydawali prasę. Dzięki temu mogli przekazywać informacje, organizować środki i zabiegać o poparcie za granicą.']
+], 'Zinterpretuj źródło ze s. 103. Do kogo skierowano wezwanie? Co mieli zyskać chłopi i kto miał wynagrodzić dotychczasowych właścicieli?', 'Wezwanie skierowano do narodów Polski, Litwy i Rusi. Chłopi mieli dostać na własność ziemię, którą użytkowali, a odszkodowanie dla wcześniejszych właścicieli miało pokryć państwo.'],
+['Mapa i przebieg walk', 'Gdzie walczono i skąd płynęła pomoc?', [
+  ['Zasięg powstania', 'Walki objęły <b>Królestwo Polskie</b>, ziemie litewskie i białoruskie. Z zaborów pruskiego i austriackiego przybywali ochotnicy oraz dostarczano broń i amunicję. Na schemacie śledź strzałki od zaplecza do obszaru walk.'+map],
+  ['Czytanie legendy', 'Krzyżyki wskazują bitwy lub potyczki, np. pod <b>Węgrowem</b>, <b>Małogoszczem</b>, <b>Staszowem</b> i <b>Żyrzynem</b>. Pełna mapa w podręczniku oznacza szrafurą (ukośnymi liniami) obszary, gdzie oddziały utrzymywały się dłużej, m.in. Podlasie i Kielecczyznę. Strzałki na mapie oznaczają dostawy, a nie przesuwanie się frontu.'],
+  ['Wojna partyzancka', 'Niewielkie oddziały działały rozproszone i odnosiły lokalne sukcesy, lecz nie zdobyły żadnego dużego miasta ani ważnego obszaru. Podpis pod rysunkiem „Kucie kos” zwraca uwagę na niedobór broni. „Patrol powstańczy” Gierymskiego pokazuje małą grupę jeźdźców i pomaga wyobrazić sobie rozproszenie oddziałów.'],
+  ['Pierwsi przywódcy i dołączenie białych', 'Pierwszym dyktatorem był <b>Ludwik Mierosławski</b>. W marcu 1863 r., po włączeniu się białych do walk, dyktatorem został <b>Marian Langiewicz</b>. Po krótkim okresie dowodzenia przekroczył granicę zaboru austriackiego.']
+], 'Na schemacie znajdź dwie bitwy i jeden kierunek dostaw. Powiedz, po czym rozpoznajesz te oznaczenia.', 'Na przykład Węgrów i Małogoszcz rozpoznaję po krzyżykach. Strzałka prowadząca z Galicji pokazuje kierunek dostaw broni do Królestwa.'],
+['Traugutt i upadek powstania', 'Dlaczego powstanie stopniowo gasło?', [
+  ['Romuald Traugutt', 'Były oficer armii rosyjskiej organizował oddział na Polesiu. Nie uzyskał wsparcia Francji podczas pobytu w Paryżu. Jesienią 1863 r. objął władzę jako ostatni dyktator. Usprawniał organizację oddziałów, pomagał im przetrwać zimę i próbował wprowadzić w życie uwłaszczenie.'],
+  ['Klęska miała kilka przyczyn', 'Armia carska miała przewagę liczebną i lepsze uzbrojenie. W lutym 1864 r. rozbiła oddział gen. <b>Józefa Hauke-Bosaka</b> na Kielecczyźnie. Zabrakło wojskowej pomocy innych państw i szerokiego poparcia wsi. W oddziałach walczyli jednak europejscy ochotnicy, m.in. z Węgier, Francji, Niemiec i Włoch.'],
+  ['2 marca 1864 r. · ukaz carski', '<b>Ukaz</b> to akt prawny wydany przez cara. Aleksander II własną reformą przyznał chłopom w Królestwie ziemię na własność, osłabiając szanse władz powstańczych na ich szersze poparcie. Porównaj autorów, daty i wzajemnie sprzeczne cele polityczne.'+landComparison],
+  ['Koniec władz powstańczych i ostatni oddział', 'W kwietniu 1864 r. Traugutt został aresztowany, a kilka miesięcy później stracony w warszawskiej Cytadeli. Większość walk wygasła w 1864 r. Na Podlasiu oddział księdza <b>Stanisława Brzóski</b> walczył do wiosny 1865 r. To ostatni epizod powstania, zwykle datowanego na <b>1863–1864</b>.']
+], 'Wyjaśnij, dlaczego decyzja cara dotycząca ziemi osłabiała powstanie. Dodaj jedną niezależną przyczynę klęski.', 'Car przyznał chłopom na własność ziemię, którą użytkowali. Władzom powstańczym trudniej było ich pozyskać za pomocą własnej obietnicy. Niezależną przyczyną była np. przewaga wojsk carskich albo brak wojskowej pomocy innych państw.'],
+['Skutki i powtórzenie', 'Co zmieniło się po klęsce?', [
+  ['Represje wobec ludzi', 'Władze carskie stosowały aresztowania, egzekucje i zsyłki już w czasie walk. Tysiące Polaków zesłano na Syberię. Represje godziły w uczestników i ich rodziny, np. przez przymusowe rozdzielenie.'],
+  ['Likwidacja autonomii', 'Po powstaniu władze carskie zlikwidowały pozostałą <b>autonomię Królestwa Polskiego</b>, czyli jego ograniczoną samodzielność w sprawach wewnętrznych. To skutek dotyczący całego Królestwa, obok represji wobec poszczególnych osób.'],
+  ['Odtwórz łańcuch wydarzeń', 'Wzrost nastrojów patriotycznych i represje wobec manifestantów → konspiracja i branka → wybuch 22 stycznia 1863 r. → walki partyzanckie → upadek i represje. Dodaj do tego dwie daty sprawy chłopskiej: <b>22 I 1863 r.</b> i <b>2 III 1864 r.</b>']
+], 'Opowiedz w czterech zdaniach: co przyspieszyło wybuch, jak walczyli powstańcy, dlaczego przegrali i jaki był skutek klęski?', 'Branka uderzyła w konspirację i przyspieszyła wybuch. Powstańcy walczyli w rozproszonych oddziałach partyzanckich. Car miał przewagę wojskową, a powstańcy nie zdobyli dostatecznego wsparcia. Po klęsce zlikwidowano autonomię Królestwa, a tysiące Polaków zesłano na Syberię.']
 ];
 
-// O: kolejność, M: przyporządkowanie, P: zestaw dowodów.
-// Kolejność odpowiedzi na ekranie jest losowana niezależnie od klucza.
 function O(topic,title,items,why){return {topic,title,keys:items,why,type:'order'}}
 function P(topic,title,keys,others,why,doc=''){return {topic,title,keys,others,why,doc,type:'pick'}}
 function M(topic,title,pairs,why,doc=''){return {topic,title,keys:pairs.map(p=>p[1]),labels:pairs.map(p=>p[0]),why,doc,type:'match'}}
+
 const events = [
-O(0,'Odtwórz drogę od nadziei na reformy do wybuchu powstania.', ['Klęska Rosji w wojnie krymskiej','Manifestacje patriotyczne i stan wojenny w Warszawie','Przeprowadzenie branki w Warszawie','Ogłoszenie manifestu przez władze powstańcze'],'Po 1856 r. wzrosły nadzieje na zmiany. Represje w 1861 r. wzmocniły sprzeciw. Dopiero styczniowa branka przyspieszyła decyzję o wystąpieniu.'),
-M(1,'Rozpoznaj stanowiska. Każde zdanie streszcza inny program.',[
-['Reformy są możliwe w porozumieniu z carem. Zryw im zagraża.','Wielopolski'],
-['Nie rezygnujmy z niepodległości, ale najpierw wzmocnijmy gospodarkę i poszukajmy wsparcia za granicą.','Biali'],
-['Przygotujmy bliski zryw, a sprawę wolności połączmy z nadaniem chłopom ziemi.','Czerwoni']
-],'Biali i Wielopolski nie chcieli szybkiego zrywu, lecz tylko Wielopolski opierał swój program na ugodzie z carem.'),
-P(2,'Które dwa wnioski wolno wyciągnąć z samego fragmentu?', ['Autorzy odrzucają różnicowanie praw według pochodzenia.','Przynależność religijna nie ma decydować o prawach obywatelskich.'],['Wszystkie grupy społeczne poparły powstanie.','Rząd wprowadził równość w każdej miejscowości.','Dokument określa wysokość odszkodowań za ziemię.'],'Manifest głosi zasadę, a nie relacjonuje jej wykonanie. O decyzjach majątkowych mówią osobne dekrety.',source),
-M(3,'Przypisz każdej informacji właściwe miejsce na historycznej mapie.',[
-['Główny obszar zrywu z Warszawą','Królestwo Polskie'],
-['Działalność Konstantego Kalinowskiego','Ziemie litewsko-białoruskie'],
-['Pruska administracja, polskie zbiórki w okolicach Gdańska','Pomorze Gdańskie']
-],'Królestwo i ziemie litewsko-białoruskie należały do obszaru działań. Pomoc napływała także zza granicy zaboru.'),
-O(4,'Ułóż wydarzenia z życia władz powstańczych.', ['Ogłoszenie manifestu 22 stycznia','Krótkie dowództwo Mierosławskiego w kraju','Dyktatura Langiewicza','Objęcie kierownictwa przez Traugutta','Uwięzienie Traugutta'],'Manifest poprzedził lutowe dowództwo Mierosławskiego i marcową dyktaturę Langiewicza. Traugutt stanął na czele w październiku 1863 r., a został aresztowany w kwietniu 1864 r.'),
-M(5,'W którym regionie pasowałby taki zapis w kronice rodzinnej?',[
-['Wiosna Ludów położyła kres pańszczyźnie w naszej wsi.','Galicja'],
-['W 1823 r. pojawiła się możliwość regulacji, ale wielu ubogich na nią nie stać.','Wielkopolska'],
-['Najpierw dotarły do nas dekrety powstańcze, potem ukazy carskie.','Królestwo Polskie']
-],'Wielkopolska: etap reform pruskich. Galicja: 1848 r., władze austriackie. Królestwo: konkurujące akty z 1863 i 1864 r.'),
-M(6,'Odróżnij represje od odpowiedzi na nie.',[
-['Władze odebrały rodzinie majątek.','Konfiskata'],
-['Urząd wymaga podań po rosyjsku.','Rusyfikacja'],
-['Nauczyciel prowadzi zajęcia dla dzieci z ubogich wsi.','Praca u podstaw'],
-['Skazany musi zamieszkać na Syberii.','Zesłanie']
-],'Represje mogły dotknąć człowieka i jego własności. Rusyfikacja zmieniała życie całego społeczeństwa. Edukacja najuboższych była odpowiedzią społeczną.'),
-M(0,'Przeanalizuj mechanizm branki. Nie pomyl celu ze skutkiem.',[
-['Utrata samodzielności i pamięć o represjach','Głębsza przyczyna zrywu'],
-['Usunięcie spiskowców z tajnych organizacji','Cel władz'],
-['Nadzwyczajny pobór według list','Bezpośredni bodziec'],
-['Rozpoczęcie zrywu wcześniej niż planowano','Niezamierzony skutek']
-],'Wielopolski nie chciał rozpoczynać powstania. Ryzyko utraty działaczy skłoniło jednak konspirację do przyspieszenia terminu.'),
-P(1,'Kolega pisze: „Biali odrzucali niepodległość, więc pozostali poza powstaniem”. Wskaż dwie poprawki.', ['Spór dotyczył przede wszystkim drogi i momentu działania.','W marcu 1863 r. biali dołączyli do zrywu.'],['Biali powołali KCN i przygotowali styczniowy wybuch.','Biali popierali brankę jako część swojego programu.','Czerwoni czekali przede wszystkim na noty dyplomatyczne.'],'Czerwoni kierowali przygotowaniami przez KCN. Biali byli ostrożniejsi, ale nie stali się przez to zwolennikami polityki Wielopolskiego.'),
-P(2,'Muzeum ma udowodnić, że istniała administracja podziemna. Wybierz dwa najtrafniejsze eksponaty.', ['Pokwitowanie podatku pobranego w imieniu Rządu Narodowego','Orzeczenie sądu działającego z upoważnienia władz powstańczych'],['Pamiętnik opisujący atmosferę uroczystości patriotycznej','Portret uczestnika wykonany kilkanaście lat później','Wiersz napisany po upadku powstania.'],'Pobór podatków i sądownictwo to konkretne funkcje państwa. Portret czy wiersz mogą dokumentować pamięć, lecz nie pokazują pracy urzędów.'),
-P(3,'Które ustalenia uzasadniają określenie „powstanie partyzanckie”?',['Brak własnej regularnej armii Królestwa w 1863 r.','Działalność rozproszonych oddziałów bez stałego frontu'],['Wydawanie dokumentów z pieczęcią rządu','Udział ochotników z różnych środowisk, niezależnie od formy organizacji','Dyplomatyczne protesty państw europejskich'],'Decyduje organizacja walk. Ochotnicy bywają też w regularnych armiach, a pieczęcie świadczą o administracji.'),
-P(4,'Które fakty podważają tezę: „O wyniku powstania zdecydowało wyłącznie aresztowanie Traugutta”?',['Rosja miała znaczną przewagę zasobów już na początku zrywu.','Noty państw zachodnich nie przekształciły się w interwencję wojskową.'],['Traugutt został aresztowany w kwietniu 1864 r.','W Warszawie wydano wyrok na Traugutta.','Traugutt był ostatnim dyktatorem.'],'Wszystkie te informacje dotyczą epoki, ale tylko przewaga Rosji i brak interwencji wskazują niezależne czynniki klęski.'),
-M(5,'Porównaj dokumenty A i B. Nie pomyl autorów z ich przeciwnikami.',[
-['A · kto wydał?','Tymczasowy Rząd Narodowy'],['B · kto wydał?','Aleksander II'],['A · po co?','Pozyskanie wsi dla zrywu'],['B · po co?','Osłabienie poparcia dla zrywu']
-],'Obie strony łączyły własność ziemi z postawą chłopów. Administracja carska mogła jednak wykonać reformę w całym Królestwie.','<blockquote>A · 22 I 1863. Użytkowane gospodarstwa mają należeć do chłopów. Bezrolnym uczestnikom walki obiecuje się ziemię.<br><br>B · 2 III 1864. Grunty użytkowane przez włościan w Królestwie przechodzą na ich własność; ustają powinności wobec dworu.<cite>Streszczenia aktów, nie cytaty</cite></blockquote>'),
-P(6,'Wybierz dwie zmiany wskazujące na likwidację odrębności Królestwa po klęsce.', ['Zastępowanie miejscowych instytucji urzędami podległymi władzom imperium','Rozszerzanie obowiązku używania języka rosyjskiego w administracji'],['Przyłączenie się białych do powstania','Praca organiczna podejmowana przez mieszkańców','Wydawanie dekretów przez Tymczasowy Rząd Narodowy'],'Pytanie dotyczy zmian narzuconych instytucjom. Działania polskich organizacji nie są decyzjami rosyjskiej administracji.'),
-P(0,'Gdyby władze odwołały brankę, które przyczyny nadal byłyby aktualne?',['Dążenie do odzyskania niepodległości','Pamięć o brutalnym tłumieniu manifestacji w 1861 r.'],['Obawa przed nieuchronnym wykonaniem odwołanego poboru','Skutki wykonania ukazów z marca 1864 r.','Represje po straceniu Traugutta'],'Przyczyny pośrednie istniały wcześniej. Wydarzenia z 1864 r. nie mogły wpłynąć na decyzję podjętą w styczniu 1863 r.'),
-O(1,'Połącz dzieje obozów politycznych z przebiegiem powstania.', ['Powstanie KCN jako kierownictwa czerwonych','KCN ogłasza manifest jako Tymczasowy Rząd Narodowy','Biali przyłączają się do trwającego powstania','Traugutt przejmuje kierownictwo jesienią'],'Najpierw powstała organizacja konspiracyjna. W styczniu 1863 r. wystąpiła jako rząd. Biali dołączyli w marcu, a Traugutt objął władzę w październiku.'),
-M(2,'Badacz chce odpowiedzieć na trzy pytania. Które źródło sprawdzi jako pierwsze?',[
-['Jak rozumiano równość obywateli?','Manifest z 22 stycznia'],
-['Jakie grunty miały stać się własnością chłopów?','Dekret uwłaszczeniowy'],
-['Czy w konkretnej wsi zmienił się właściciel działki?','Rejestr własności tej wsi']
-],'Deklaracja polityczna, przepis i dowód wykonania przepisu to trzy różne rodzaje świadectw.'),
-P(3,'Oceń granice dowodu. Co może uczciwie napisać autor wystawy na podstawie tych danych?', ['Pruska przynależność regionu nie wykluczała wsparcia zrywu przez mieszkańców.','Zasięg społecznego poparcia nie pokrywał się z głównym obszarem działań.'],['Pod Gdańskiem musiały toczyć się główne walki.','Rząd pruski oficjalnie popierał powstanie.','Cała ludność Pomorza podzielała to samo stanowisko.'],'Świadectwo o części mieszkańców nie opisuje wszystkich ludzi, polityki rządu pruskiego ani miejsca walk.','<blockquote>Na należącym do Prus Pomorzu Gdańskim organizowano pomoc materialną. Część ochotników pochodziła z tego regionu.<cite>Na podstawie materiałów archiwalnych o Pomorzu</cite></blockquote>'),
-P(4,'W atlasie podano „1863–1864”, a biografia Brzóski sięga 1865 r. Wybierz dwa zdania, które wspólnie wyjaśniają rozbieżność.', ['W 1864 r. załamało się centralne kierownictwo i wygasła większość działań.','Pojedynczy oddział na Podlasiu utrzymał się dłużej.'],['Traugutt objął władzę dopiero w 1865 r.','W 1864 r. na Podlasiu zaczęło się osobne ogólnopolskie powstanie.','Atlas posługuje się rokiem wybuchu powstania listopadowego.'],'Daty ogólne opisują zasadniczy okres zrywu, a biografia może obejmować jego ostatni lokalny epizod.'),
-O(5,'Ułóż etapy zmian na wsi. Zwróć uwagę, że Cesarstwo i Królestwo nie miały tej samej daty reformy.', ['Regulacje uwłaszczeniowe w Wielkopolsce','Uwłaszczenie w Galicji podczas Wiosny Ludów','Reforma Aleksandra II w Cesarstwie, jeszcze bez Królestwa','Dekrety władz powstańczych w Królestwie','Ukazy carskie dla Królestwa Polskiego'],'Wielkopolska 1823 → Galicja 1848 → Cesarstwo 1861 → dekrety powstańcze 1863 → ukazy w Królestwie 1864.'),
-P(6,'Które dwie wypowiedzi pokazują reakcję społeczeństwa na klęskę, a nie karę nałożoną przez władze?',['„Zorganizujemy naukę czytania dla najuboższych dzieci.”','„Wspólnie założymy stowarzyszenie wspierające lokalne rzemiosło.”'],['„Na mocy wyroku odebrano nam gospodarstwo.”','„Nasz klasztor zamknięto decyzją władz.”','„W szkole nakazano nam używać języka rosyjskiego.”'],'Pierwsza inicjatywa edukacyjna to praca u podstaw, a współpraca gospodarcza to praca organiczna. Pozostałe wypowiedzi opisują działania władz.','<blockquote>Przeczytaj rekonstrukcje wypowiedzi z epoki. Nie są to cytaty ze źródeł.</blockquote>')
+M(0,'Rozpoznaj zabór na podstawie wydarzenia.', [['Bazar i fabryka maszyn w Poznaniu','Pruski'],['Akademia Medyko-Chirurgiczna i Towarzystwo Rolnicze','Rosyjski'],['Polonizacja urzędów za Gołuchowskiego','Austriacki']], 'Sprawdź, kto rządził w Poznaniu, Warszawie i Galicji.'),
+O(1,'Odtwórz wydarzenia, które zmieniły życie publiczne w Królestwie.', ['Pierwsza manifestacja patriotyczna w 1860 r.','Rozwiązanie Towarzystwa Rolniczego','Wojsko strzela do demonstrantów na placu Zamkowym','Ponowne wprowadzenie stanu wojennego'], 'Po pierwszych manifestacjach przyszły rozwiązanie Towarzystwa i krwawa demonstracja 8 kwietnia 1861 r. Stan wojenny ograniczył zgromadzenia.'),
+O(2,'Pokaż, jak decyzja Wielopolskiego przyspieszyła wybuch.', ['Czerwoni rozwijają siatkę konspiracyjną','Władze ogłaszają brankę wymierzoną w potencjalnych powstańców','Część zagrożonych poborem ukrywa się','Czerwoni rozpoczynają walki 22 stycznia 1863 r.'], 'Pobór miał rozbić konspirację. Zagrożeni ukryli się, a organizatorzy przyspieszyli zryw.'),
+P(3,'Co można ustalić bezpośrednio na podstawie tego fragmentu?', ['Władze ogłaszały równość mimo różnic pochodzenia i stanu.','Wezwanie do walki obejmowało Polskę, Litwę i Ruś.'], ['Większość chłopów zaciągnęła się do oddziałów.','Pobór do armii rosyjskiej został odwołany.','Władze zdążyły przeprowadzić uwłaszczenie w każdej wsi.'], 'Źródło pokazuje treść deklaracji i jej adresatów. Nie podaje skali poparcia ani wykonania reform.', manifest),
+P(4,'Wybierz dwie nazwy oznaczone na mapie jako miejsca bitew lub potyczek.', ['Węgrów','Małogoszcz'], ['Gdańsk','Kraków','Warszawa'], 'Znak × wskazuje bitwę albo potyczkę. Kropki w tym schemacie oznaczają miasta odniesienia.', map),
+O(5,'Ułóż wydarzenia schyłku powstania.', ['Traugutt obejmuje władzę jesienią 1863 r.','Rozbicie oddziału Hauke-Bosaka na Kielecczyźnie','Ukaz carski o uwłaszczeniu','Aresztowanie Traugutta','Koniec walk oddziału Brzóski'], 'Jesień 1863 → luty 1864 → 2 marca → kwiecień → wiosna 1865.'),
+M(6,'Dopasuj wydarzenie do rodzaju skutku, jaki opisuje.', [['Zesłanie uczestnika walk na Syberię','Utrata wolności przez człowieka'],['Zniesienie autonomii Królestwa','Utrata samodzielności instytucji'],['Odebranie majątku rodzinie powstańca','Utrata własności']], 'Zesłanie uderzało w osobę, konfiskata w majątek, a likwidacja autonomii w całe Królestwo.'),
+M(0,'Dobierz przykład działalności do właściwej osoby.', [['Chłapowski','Upowszechnianie nowoczesnej uprawy roli'],['Marcinkowski','Organizowanie poznańskiego Bazaru'],['Cegielski','Produkcja maszyn rolniczych']], 'Wszystkie przykłady należą do pracy organicznej, choć dotyczą różnych sfer.'),
+M(1,'Przypisz każdą notatkę do stanowiska politycznego.', [['Szybkie powstanie i demokratyczne reformy','Czerwoni'],['Najpierw przygotowania i pomoc Francji oraz Wielkiej Brytanii','Biali'],['Reformy w porozumieniu z carem','Wielopolski']], 'Biali chcieli przygotować walkę, czerwoni ją przyspieszali, a Wielopolski zabiegał o reformy dzięki ugodzie z carem.'),
+P(2,'Które dwa fakty wyjaśniają, dlaczego moment rozpoczęcia walk był trudny dla powstańców?', ['Brakowało uzbrojenia, a zima utrudniała działania oddziałów.','Przeciwnik miał dużą, wyszkoloną i uzbrojoną armię.'], ['Biali dołączyli do walk w marcu 1863 r.','Oddział Brzóski walczył jeszcze wiosną 1865 r.','Manifest wezwał do walki Polskę, Litwę i Ruś.'], 'Warunki startu trzeba oceniać na podstawie zasobów obu stron i sytuacji w chwili wybuchu.'),
+M(3,'Odczytaj zapisy o ziemi. Co miała otrzymać każda strona i skąd?', [['Chłopi','Prawo własności do użytkowanej ziemi'],['Dotychczasowi właściciele','Odszkodowanie z funduszy państwa']], 'Użytkowanie i własność to różne prawa. Odszkodowanie przewidziano dla dotychczasowych właścicieli.', landSource),
+P(4,'Wybierz dwa wnioski, które potwierdza schemat.', ['Pomoc w broni napływała z Prus i z Galicji.','Żyrzyn leżał w obrębie Królestwa Polskiego.'], ['Czerwony obrys to linia frontu w dniu wybuchu.','Obie strzałki wskazują marsz wojsk carskich.','Gdańsk leżał w Królestwie Polskim.'], 'Legenda odróżnia granicę, miejsca walk i dostawy broni. Gdańsk leżał w Prusach.', map),
+M(5,'Dopasuj decyzję o ziemi do politycznego celu jej autorów.', [['A · decyzja władz powstania z 1863 r.','Pozyskanie chłopów dla zrywu'],['B · decyzja cara z 1864 r.','Osłabienie szans powstańców na poparcie wsi']], 'Obie decyzje dotyczyły własności ziemi. Ich autorzy walczyli po przeciwnych stronach.', landComparison),
+P(6,'Które dwie informacje pasują do hasła „skutki powstania” na schemacie podręcznika?', ['Zniesienie autonomii Królestwa Polskiego','Zesłanie tysięcy Polaków na Syberię'], ['Wzrost nastrojów patriotycznych przed wybuchem','Ogłoszenie branki','Powołanie Rządu Narodowego w pierwszej fazie walk'], 'Schemat w podręczniku zestawia dwie przyczyny, wydarzenie i dwa skutki. Rozpoznaj etap, do którego należy każdy fakt.'),
+P(0,'Które dwa działania realizują ideę pracy organicznej?', ['Utworzenie spółki wspierającej miejscowe firmy i handel','Rozpowszechnianie wydajniejszych metod uprawy wśród rolników'], ['Zarządzenie poboru wymierzonego w konspirację','Zorganizowanie demonstracji po rozwiązaniu Towarzystwa Rolniczego','Wezwanie do rozpoczęcia walk w styczniu'], 'Praca organiczna polega na systematycznym wzmacnianiu społeczeństwa poprzez gospodarkę, edukację i kulturę.'),
+P(1,'Które zachowania rozpoznasz jako przykłady rewolucji moralnej?', ['Wspólne śpiewanie pieśni patriotycznych w kościołach','Pokojowa demonstracja i noszenie biżuterii z symbolami narodowymi'], ['Prowadzenie przez mały oddział potyczki z wojskiem','Powstanie fabryki maszyn rolniczych','Ogłoszenie stanu wojennego przez cara'], 'Manifestacje, nabożeństwa i symbole budowały wspólnotę i wyrażały patriotyzm przed wybuchem walk.'),
+M(2,'Oddziel tło, bezpośredni bodziec i wydarzenie.', [['Nastroje patriotyczne i represje władz','Przyczyna pośrednia'],['Pobór wymierzony w spiskowców','Przyczyna bezpośrednia'],['Rozpoczęcie walk 22 I 1863 r.','Wybuch powstania']], 'Bezpośredni bodziec wyjaśnia termin. Tło wyjaśnia, dlaczego ludzie byli gotowi podjąć walkę.'),
+M(3,'Jakiego rodzaju dowodu potrzeba do każdej tezy?', [['Władze powstańcze wzywały do wspólnej walki narody Polski, Litwy i Rusi.','Manifest z apelem'],['W konkretnej wsi ziemię rzeczywiście przepisano na gospodarza.','Rejestr własności'],['Rząd powstańczy wydawał gazety.','Zachowany numer prasy powstańczej']], 'Dokument programowy wskazuje zamiary i adresatów. Rejestr albo egzemplarz gazety dokumentuje konkretne działanie.'),
+M(4,'Co wyjaśniają trzy informacje o przebiegu walk?', [['Małe samodzielne oddziały i lokalne starcia','Partyzancki charakter walk'],['Ochotnicy i dostawy broni zza granic Królestwa','Pomoc z pozostałych zaborów'],['Małogoszcz i Staszów oznaczone krzyżykami','Miejsca bitew lub potyczek']], 'Organizacja walk, źródło wsparcia i miejsce starcia to osobne informacje.', map),
+P(5,'Które dwa fakty wyjaśniają, dlaczego śmierć Traugutta nie wystarcza do wyjaśnienia klęski?', ['Wojska carskie miały przewagę jeszcze przed aresztowaniem Traugutta.','Brak szerokiego poparcia wsi i wojskowej pomocy państw osłabiał powstanie wcześniej.'], ['Traugutt został stracony w Cytadeli.','Traugutt był ostatnim dyktatorem.','Brzóska był księdzem.'], 'Aresztowanie przyspieszyło upadek. Przewaga militarna i brak wystarczającego wsparcia działały niezależnie od losu przywódcy.'),
+M(6,'Uzupełnij łańcuch przyczyna → wydarzenie → skutek.', [['Co przyspieszyło decyzję o walce?','Branka w styczniu 1863 r.'],['Jak prowadzono walkę?','Rozproszone oddziały partyzanckie'],['Co wydarzyło się po klęsce?','Likwidacja autonomii i zsyłki']], 'Odpowiedź o wybuchu, przebiegu i skutku powinna wskazywać trzy różne momenty.')
 ];
 
-const extra=[
-M(0,'Rozpoznaj etapy zmian nastawienia przed 1863 rokiem.',[['Osłabienie Rosji po wojnie krymskiej','Nadzieja na reformy'],['Represje wobec manifestantów','Wzrost znaczenia konspiracji'],['Pobór spiskowców według list','Przyspieszenie terminu wybuchu']],'Kolejność mechanizmów: odwilż, rozczarowanie, zagrożenie dla organizacji.'),
-P(1,'Które dwa argumenty mógł wysunąć biały w dyskusji z czerwonym przed wybuchem?', ['Bez przygotowań gospodarczych ryzyko niepowodzenia jest za duże.','Najpierw postarajmy się o wsparcie dyplomatyczne.'],['Zrezygnujmy na stałe z niepodległości na rzecz ugody.','KCN powinien jak najszybciej rozpocząć zryw.','Jedynym celem jest utrzymanie zależności od Rosji.'],'Biali nie rezygnowali z celu, ale obawiali się przedwczesnego wystąpienia.'),
-M(2,'Rozdziel deklarację, przepis i wykonanie.',[['Równe prawa bez względu na stan','Program polityczny'],['Użytkowane gospodarstwo ma przejść na własność rolnika','Przepis o uwłaszczeniu'],['Na kartce widnieje kwota pobranego podatku oraz potwierdzenie wpłaty','Ślad pracy administracji']],'O realnym wykonaniu konkretnej czynności świadczy pokwitowanie, a nie samo ogłoszenie zasady.'),
-M(3,'Przyporządkuj przykłady do cech powstania.',[['Brak ciągłej linii frontu','Charakter partyzancki'],['Zbiórka w Gdańsku','Pomoc zza granicy zaboru'],['Współpraca Prus z Rosją','Postawa władz państwowych']],'Mieszkańcy regionu i władze pruskie nie musieli mieć tego samego stanowiska.'),
-O(4,'Uporządkuj schyłek powstania.', ['Początek dyktatury Traugutta','Ukazy o uwłaszczeniu w Królestwie','Aresztowanie Traugutta','Stracenie ostatniego dyktatora','Koniec działalności oddziału Brzóski'],'Październik 1863 → marzec, kwiecień i sierpień 1864 → 1865.'),
-P(5,'Wskaż dwa argumenty przeciw zdaniu: „W każdym zaborze uwłaszczenie przebiegało tak samo”.',['W Prusach proces trwał etapami i początkowo premiował zamożniejszych, w Galicji wiązał się z Wiosną Ludów.','W Królestwie wprowadzenie reformy wiązało się z rywalizacją władz carskich i powstańczych o poparcie wsi.'],['Uwłaszczenie zawsze dotyczyło kwestii własności ziemi.','W każdym zaborze żyli chłopi i właściciele ziemscy.','We wszystkich zaborach zmiany zachodziły w XIX wieku.'],'Wspólne cechy nie są kontrargumentem. Szukaj różnic w czasie, warunkach i politycznym celu reform.'),
-M(6,'Co pokazują te trzy ślady w archiwum?', [['Wyrok skazujący uczestnika na przymusowy pobyt w głębi imperium','Represja osobista'],['Dokument o przejęciu rodzinnego majątku przez państwo','Represja majątkowa'],['Nakaz prowadzenia lekcji w języku rosyjskim','Rusyfikacja szkoły']],'Zwróć uwagę, czy decyzja dotyka wolności osoby, własności czy języka nauczania.')
+const extra = [
+M(0,'Dopasuj trzy przykłady do procesów, które ilustrują.', [['Fabryka i Bazar w Poznaniu','Praca organiczna'],['Złagodzenie represji po wojnie krymskiej','Odwilż posewastopolska'],['Polacy obejmują stanowiska w galicyjskich urzędach','Polonizacja urzędów']], 'Każdy proces ma inne miejsce, formę i inicjatorów.'),
+P(1,'Co odróżniało stanowisko białych od programu czerwonych?', ['Czekanie z wybuchem walk na odpowiednie przygotowania i wsparcie Zachodu','Uzależnienie uwłaszczenia od wcześniejszej wypłaty odszkodowań ziemianom'], ['Przyspieszenie zrywu w obawie przed branką','Poparcie dla rozwiązania spisku przez pobór','Wystąpienie KCN w roli Tymczasowego Rządu Narodowego'], 'Biali odkładali moment walk i ostrożniej podchodzili do reformy wsi.'),
+P(2,'Po czym poznasz, że to opis branki z 1863 r.?', ['Chodzi o nadzwyczajny przymusowy pobór do armii rosyjskiej.','Pobór miał osłabić tajne organizacje, uderzając w patriotyczną młodzież.'], ['Chodzi o ulgę w pańszczyźnie.','Chodzi o dobrowolny nabór do powstańczych oddziałów.','Chodzi o reformę szkoły wyższej.'], 'Podaj rodzaj decyzji i jej cel polityczny.'),
+P(3,'Które dwa zdania oddają sens dokumentu ze s. 103?', ['Różnice wiary i pochodzenia nie miały różnicować praw obywateli.','Apel wzywał do wspólnego wystąpienia narody Polski, Litwy i Rusi.'], ['Równość dotyczyła wyłącznie ziemian.','Wezwanie skierowano wyłącznie do Warszawy.','Otrzymanie odszkodowań przez właścicieli potwierdzono w każdej miejscowości.'], 'Wskaż słowa dokumentu o równości i przeczytaj końcowy zwrot do adresatów.', manifest),
+P(4,'Które dwie nazwy przy krzyżykach znajdują się na południe od Warszawy?', ['Małogoszcz','Staszów'], ['Wilno','Gdańsk','Kraków'], 'Kraków również jest na południu, ale oznaczono go kropką, nie krzyżykiem.', map),
+M(5,'Jak pogodzić datę 1864 z datą 1865?', [['1864 r.','Upadek centralnego kierownictwa i wygasanie większości walk'],['Wiosna 1865 r.','Koniec walk oddziału Brzóski na Podlasiu']], 'Daty opisują różne skale: zakończenie głównej fazy i działalność ostatniego oddziału.'),
+M(6,'Rozpoznaj, czego dotyczy każde świadectwo.', [['Decyzja o podporządkowaniu administracji władzom carskim','Ograniczenie samodzielności Królestwa'],['List o przymusowym wyjeździe powstańca na Syberię','Represje wobec uczestnika walk'],['Ukaz z 2 marca 1864 r.','Uwłaszczenie chłopów jeszcze w czasie powstania']], 'Dwie pierwsze informacje dotyczą skutków represji i klęski. Ukaz pojawił się w czasie walk.')
 ];
 
-
-const all=[...events,...extra],app=document.getElementById('app'),key='historia-1863-v1';
+const all=[...events,...extra],app=document.getElementById('app'),key='historia-1863-v2';
 const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))||fallback}catch{return fallback}};
 const write=(k,val)=>{try{localStorage.setItem(k,JSON.stringify(val))}catch{document.getElementById('status').textContent='Przeglądarka blokuje zapis. Wynik będzie widoczny tylko w otwartej karcie.'}};
-const state=read(key,{done:[],chapter:0,run:null});
+const state=read(key,{done:[],chapter:0,notes:{},run:null});
 const save=()=>write(key,state);
 const portal=(patch)=>write('portal-timura-v1',{...read('portal-timura-v1',{}),...patch});
 portal({last:'january'});
@@ -187,26 +188,27 @@ function view(html){
 function home(){
  const next=state.done.length===lessons.length?0:state.chapter;
  view(`<div class="hero"><div><div class="tag">Historia · 1863–1864</div><h1>Powstanie styczniowe</h1>
- <p>Jak decyzja, która miała powstrzymać powstanie, przyspieszyła jego wybuch?</p>
+ <p>Ucz się według podręcznika (s. 100–105). Zacznij od jednej lekcji, potem sprawdź się na mapie i w zadaniach ze źródłami.</p>
  <div class="row">${btn(state.done.length===lessons.length?'Powtórz lekcje':state.done.length||next?'Ucz się dalej':'Zacznij naukę','lesson:'+next,'primary')}${btn(examLabel(),'exam')}</div></div>${poster}</div>
  <div class="foot"><h2>Plan nauki</h2><span class="tag">${state.done.length} / ${lessons.length} lekcji</span></div>
  <div class="steps">${lessons.map(([t,s],i)=>`<button class="step" data-go="lesson:${i}"><span class="no">${state.done.includes(i)?'✓':num(i+1)}</span><span>${t}<small>${s}</small></span></button>`).join('')}</div>
- <div class="box"><div class="tag">21 zadań · bez limitu czasu</div><h2>Sprawdzian</h2><p>Ułóż wydarzenia, oceń źródła i rozpoznaj pułapki w wyjaśnieniach. Punkt dostajesz za całe poprawne zadanie. Po błędzie zobaczysz wyjaśnienie, a na końcu wrócisz do trudniejszych tematów.</p>${btn(examLabel(),'exam','primary')}</div>
+ <div class="box"><div class="tag">${events.length} zadań · bez limitu czasu</div><h2>Sprawdzian</h2><p>Ułóż wydarzenia, oceń źródła i rozpoznaj pułapki w wyjaśnieniach. Punkt dostajesz za całe poprawne zadanie. Po błędzie zobaczysz wyjaśnienie, a na końcu wrócisz do trudniejszych tematów.</p>${btn(examLabel(),'exam','primary')}</div>
  <small>Postęp zapisuje się w tej przeglądarce. Możesz przerwać po dowolnym zadaniu.</small>`);
 }
 function lesson(i){
  state.chapter=i;save();
  const [title,sub,parts,prompt,model]=lessons[i];
  view(`<div class="story"><nav>${btn('← Plan nauki','home','slim')}${btn(examLabel(),'exam','slim')}</nav>
- <div class="box"><div class="tag">Lekcja ${i+1} z 7 · ${title}</div><h2>${sub}</h2>${bar(i+1,7)}
+ <div class="box"><div class="tag">Lekcja ${i+1} z ${lessons.length} · ${title}</div><h2>${sub}</h2>${bar(i+1,lessons.length)}
  ${parts.map(([t,p])=>`<section class="strip"><h3>${t}</h3><div>${p}</div></section>`).join('')}</div>
- <div class="box"><div class="tag">Odpowiedz na głos</div><h3>${prompt}</h3><details><summary>Porównaj z przykładem</summary>${model}</details>
- <div class="foot">${i?btn('← Wstecz','lesson:'+(i-1),'slim'):''}${btn(i===6?'Zakończ lekcje':'Rozumiem, dalej →','done:'+i,'primary')}</div></div></div>`);
+ <div class="box"><div class="tag">Odpowiedz z pamięci</div><h3 id="recall-prompt">${prompt}</h3><p class="muted">Odpowiedz na głos albo zapisz 2–3 zdania. Potem otwórz przykład i sprawdź, czy ujęto te same fakty oraz związki między nimi.</p><textarea id="recall" aria-labelledby="recall-prompt" rows="3" placeholder="Wpisz własną odpowiedź"></textarea><details><summary>Pokaż przykładową odpowiedź</summary>${model}</details>
+ <div class="foot">${i?btn('← Wstecz','lesson:'+(i-1),'slim'):''}${btn(i===lessons.length-1?'Zakończ lekcje':'Rozumiem, dalej →','done:'+i,'primary')}</div></div></div>`);
+ app.querySelector('#recall').value=state.notes[i]||'';
 }
 function recap(){
  const missing=lessons.findIndex((_,i)=>!state.done.includes(i));
  view(`<div class="story">${btn('← Plan nauki','home','slim')}<h2>${missing===-1?'Czas na próbę!':'Podsumowanie'}</h2><p>Spróbuj odtworzyć z pamięci trzy pary. Dopiero potem odsłoń odpowiedzi.</p>
- ${[['Przyczyna pośrednia i bezpośrednia','Niewola i represje wyjaśniają narastanie sprzeciwu, a branka tłumaczy pośpiech w styczniu 1863 r.'],['Dekrety i ukazy','22 I 1863: władze powstańcze chcą zyskać poparcie chłopów. 2 III 1864: car chce je osłabić.'],['Represja i reakcja','Władze narzucają język rosyjski, a część społeczeństwa angażuje się w edukację i pracę u podstaw.']].map(([t,p])=>`<details><summary>${t}</summary>${p}</details>`).join('')}
+ ${[['Przyczyna pośrednia i bezpośrednia','Niewola i represje wyjaśniają narastanie sprzeciwu, a branka tłumaczy pośpiech w styczniu 1863 r.'],['Dekrety i ukazy','22 I 1863: władze powstańcze chcą zyskać poparcie chłopów. 2 III 1864: car chce je osłabić.'],['Walka i skutek','Rozproszone oddziały prowadzą walkę partyzancką. Po klęsce władze carskie znoszą autonomię Królestwa, a tysiące Polaków trafiają na zesłanie.']].map(([t,p])=>`<details><summary>${t}</summary>${p}</details>`).join('')}
  <div class="row">${missing>=0?btn('Pominięta lekcja: '+(missing+1),'lesson:'+missing):''}${btn(examLabel(),'exam','primary')}</div></div>`);
 }
 function shuffle(a){
@@ -285,6 +287,11 @@ function results(){
  <div class="foot">${r.missed.length?btn('Popraw błędy','retry','primary'):''}${btn('Nowy sprawdzian','new')}${btn('Plan nauki','home','slim')}</div></div>
  <small>W portalu widzisz ostatni pełny sprawdzian. Powtórki nie zmieniają jego wyniku.</small></div>`);
 }
+app.addEventListener('input',e=>{
+ if(e.target.id!=='recall')return;
+ state.notes[state.chapter]=e.target.value;
+ save();
+});
 app.addEventListener('change',e=>{
  const el=e.target,r=state.run;
  if(el.matches('select[data-option]')&&!r.checked){r.answer[+el.dataset.option]=el.value===''?null:r.pool[+el.value];save();update()}
