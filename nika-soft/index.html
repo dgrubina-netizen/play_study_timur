@@ -23,6 +23,7 @@ h2,#word{font-size:clamp(1.38rem,2.4vw,2rem);letter-spacing:-.028em}
 .motto{font-size:clamp(.94rem,1.9vw,1.1rem);color:var(--muted);margin-top:7px}
 .seal{flex-shrink:0;display:grid;place-items:center;min-width:106px;min-height:75px;border-radius:22px;border:2px solid #fff;box-shadow:0 6px 16px #85528214;background:#fff8ee;padding:8px 14px}
 .seal strong{font:700 1.53rem Georgia,serif;color:#804267}.seal span{color:#7d5b50;font-weight:690;font-size:.81rem}
+.demo3d{display:flex;align-items:center;gap:12px;padding:12px 16px;margin:0 0 16px;border:2px solid #fff4f4;border-radius:20px;background:linear-gradient(112deg,#71347c,#55479c);box-shadow:0 4px 0 #d9bee3;color:white}.demo3d:hover{background:#633477}.demo3d:focus-visible{outline:3px solid #753d8f;outline-offset:3px}.demo3d small{display:block;color:#ffedf8;margin-top:3px}.demo3d span[aria-hidden]{font-size:1.55rem;flex:none}.demo3d b{margin-left:auto;font-size:1.2rem}
 .world{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(261px,1fr);align-items:stretch;gap:18px}
 .map{position:relative;display:block;margin:auto 0;isolation:isolate;width:100%;aspect-ratio:5/3;border:5px solid white;border-radius:32px;box-shadow:0 3px 1px #e6d0e3,0 16px 38px #86588718;background:linear-gradient(170deg,#ffdfdf,#f0e2fa 44%,#d6ecdf);overflow:hidden}
 .map>img{display:block;width:100%;height:auto;position:absolute;inset:0;z-index:-1}
@@ -77,6 +78,7 @@ dialog::backdrop{background:#35244086}
 <p class="motto">Dotknij miejsca na mapie. Możesz zacząć, gdzie chcesz!</p></div>
 <div class="seal"><strong id="count">0 / 4</strong><span>Iskierki</span></div>
 </header>
+<a class="demo3d" href="dolina-3d/"><span aria-hidden="true">✦</span><div><strong>Zagraj w 3D · Dolina Iskry</strong><small>Pobiegnij przez dolinę i odkryj cztery miejsca.</small></div><b aria-hidden="true">→</b></a>
 <div class="world">
 <nav class="map" aria-label="Mapa przygód">
 <img src="../game-art/moonmeadow.svg" width="1200" height="720" alt="">

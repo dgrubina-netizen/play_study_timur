@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff6f5">
+<title>Dolina Iskry · Kraina obłoków</title>
+<link rel="stylesheet" href="dolina.css">
+</head>
+<body>
+<main>
+<header>
+ <a href="../index.html" class="back">‹ Mapa 2D</a>
+ <h1>Dolina Iskry</h1>
+ <button id="motion" type="button" aria-pressed="true" hidden>Ruch: tak</button>
+</header>
+<section class="meadow" aria-label="Spacer po dolinie">
+  <div id="land">
+    <img id="fallback" src="../../game-art/moonmeadow.svg" alt="Kraina z domkiem, balonem, tęczowym mostem i obserwatorium.">
+    <div id="where" class="rest" hidden>
+      <a href="../../bullerbyn/index.html">Czytanie</a>
+      <a href="../mission-english/">Angielski</a>
+      <a href="../mission-math/">Zadania</a>
+      <a href="../math-lab/">Liczenie</a>
+    </div>
+    <div id="signs" hidden></div>
+  </div>
+  <div class="hud">
+    <div id="quest" aria-live="polite">
+      <span class="overline" id="mission">Kraina obłoków</span>
+      <strong id="formula">W dolinie Iskry</strong>
+      <span id="hint">Wybierz przygodę poniżej lub wróć na mapę 2D.</span>
+    </div>
+    <div id="side">
+      <button id="optin" hidden>Włącz 3D</button>
+      <button id="new" hidden>Gra od nowa</button>
+      <button id="hide" hidden>Wróć do gry</button>
+      <a id="open" class="primary" hidden>Wejdź →</a>
+      <div id="tally" aria-label="Zebrane gwiazdki" hidden>★ 0 / 5</div>
+    </div>
+  </div>
+</section>
+<div class="under">
+ <p id="controls">Wszystkie przygody działają także bez grafiki 3D.</p>
+ <a href="../index.html" class="switch">Mapa 2D</a>
+</div>
+<nav id="destinations" aria-label="Przejdź do gier bez spaceru">
+ <a href="../../bullerbyn/index.html" style="--ink:#973c61;--paint:#ffe1e2"><b>Czytanie</b><span>Listy z Bullerbyn</span><em>→</em></a>
+ <a href="../mission-english/" style="--ink:#3b4e93;--paint:#dbe6ff"><b>Angielski</b><span>Poczta pod chmurami</span><em>→</em></a>
+ <a href="../mission-math/" style="--ink:#7b4683;--paint:#f4dff5"><b>Zadania</b><span>Bieg po tęczę</span><em>→</em></a>
+ <a href="../math-lab/" style="--ink:#256860;--paint:#cef0dd"><b>Liczenie</b><span>Wyspa Świetlików</span><em>→</em></a>
+</nav>
+</main>
+<script>
+/* An independent map remains fully usable if WebGL or the JS module is unavailable. */
+document.getElementById('where').hidden=false;
+</script>
+<script type="module" src="dolina.js"></script>
+</body></html>
