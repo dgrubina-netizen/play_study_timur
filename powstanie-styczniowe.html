@@ -190,6 +190,7 @@ function home(){
  view(`<div class="hero"><div><div class="tag">Historia · 1863–1864</div><h1>Powstanie styczniowe</h1>
  <p>Ucz się według podręcznika (s. 100–105). Zacznij od jednej lekcji, potem sprawdź się na mapie i w zadaniach ze źródłami.</p>
  <div class="row">${btn(state.done.length===lessons.length?'Powtórz lekcje':state.done.length||next?'Ucz się dalej':'Zacznij naukę','lesson:'+next,'primary')}${btn(examLabel(),'exam')}</div></div>${poster}</div>
+ <section class="box" aria-label="Gra przygodowa"><div class="tag">Nowa gra · chodź i szukaj śladów</div><h2><a href="./powstanie-quest/">Archiwum 1863 →</a></h2><p>Pokieruj bohaterem, zbierz dowody w trzech miejscach i rozwiąż zagadki, żeby otworzyć wystawę.</p></section>
  <section class="box" aria-label="Gra historyczna"><div class="tag">Gra · akta z lat 1863–1864</div><h2><a href="./powstanie-gra/">Druga pieczęć →</a></h2><p>Siedem spraw i finał. Porządkuj wydarzenia, badaj źródła i łącz przyczyny ze skutkami.</p></section>
  <div class="foot"><h2>Plan nauki</h2><span class="tag">${state.done.length} / ${lessons.length} lekcji</span></div>
  <div class="steps">${lessons.map(([t,s],i)=>`<button class="step" data-go="lesson:${i}"><span class="no">${state.done.includes(i)?'✓':num(i+1)}</span><span>${t}<small>${s}</small></span></button>`).join('')}</div>
