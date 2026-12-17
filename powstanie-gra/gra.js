@@ -31,6 +31,18 @@ const seal=(letter,done=false)=>`<span aria-hidden="true" class="seal${done?' fu
 const button=(caption,op,cls='',attrs='')=>`<button type="button" class="${cls}" data-op="${op}" ${attrs}>${caption}</button>`;
 const marker=t=>`<div class="marker">${t}</div>`;
 const nav=(right='notes')=>`<div class="subnav">${button('← Mapa śledztwa','mapa','link')}${right==='notes'?button('Notatnik · '+count()+'/7','notes','ghost'):right}</div>`;
+// Decorative engravings. The game labels remain plain text for assistive tech.
+const engravings=[
+ '<path d="M5 10 16 4l11 6v3H5zM7 25h18M5 28h22M9 15v8m5-8v8m4-8v8m5-8v8"/>',
+ '<rect x="6" y="6" width="17" height="21" rx="1"/><path d="M23 11h4v13q0 3-4 3M10 10h9v5h-9zm0 9h9m-9 4h9"/>',
+ '<circle cx="16" cy="17" r="10"/><path d="M16 11v6l4 2M12 5h8m-4 0v2m-8 18-2 3m18-3 2 3"/>',
+ '<path d="M7 4h15l4 4v20H7zm15 0v5h4M11 12h10m-10 4h6"/><path d="M23 22a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-5.8 2.9L16 29l3-1 2 1-.2-4"/>',
+ '<path d="m4 8 7-3 10 3 7-3v20l-7 3-10-3-7 3zm7-3v20M21 8v20m-14-7 3-4 6 2 8-7" stroke-linejoin="round"/>',
+ '<path d="M6 4h20v24H6zm4 5h12m-12 5h12m-12 5h12m-12 5h6M10 1v6m12-6v6"/>',
+ '<path d="M4 20l5-3 7 3 7-3 5 3V7l-4-1-8 3-8-3-4 1zm12 0V9M4 24l12 4 12-4m-23-9 5-2 3 1m6 0 3-1 5 2"/>',
+ '<rect x="5" y="13" width="22" height="15" rx="2"/><path d="M10 13V9a6 6 0 1 1 12 0v4m-6 7v4"/><circle cx="16" cy="19" r="2"/>'
+];
+const engraving=i=>'<svg class="engraving" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+engravings[i]+'</svg>';
 const blank=()=>'<span aria-hidden="true">·</span>';
 function show(markup){
  app.innerHTML=markup;
@@ -60,10 +72,10 @@ function map(){
  const intro=all?'Obie pieczęcie wróciły na miejsce. Otwórz wystawę lub wróć do trudnych tropów.':'Dwa dokumenty obiecują chłopom ziemię, ale mają różne daty. Czy w muzeum pomylono podpisy? Zbierz siedem pieczęci i otwórz gablotę.';
  const choice=all?'Zobacz wystawę':nx===7?'Otwórz gablotę':db.solved.length||Object.keys(db.draft).length?'Kontynuuj śledztwo':'Otwórz teczkę 01';
  const rack=indexes(7).map(i=>seal(cases[i].token,won(i))).join('');
- const links=cases.map((item,i)=>button(`<span>${i===7?'✦':short(i)}</span><span>${item.title}<small>${i===7?unlocked()?'Finał · sala wystawy':'Finał · zbierz 7 pieczęci':item.station+' · '+(won(i)?'zbadano':db.solved.includes(i*2)?'1 z 2':'2 tropy')}</small></span><i>${won(i)?'✓':i===7&&!unlocked()?'·':'→'}</i>`,'case:'+i,'case '+(won(i)?'ok':i===nx?'ct':''),i===7&&!unlocked()?'disabled':'')).join('');
- show(`<section class="welcome"><div>${marker('Powstanie styczniowe · Historia 7')}<h1 tabindex="-1">Druga pieczęć</h1><p>${intro}</p></div><div class="collection"><div class="rack">${rack}</div><div class="counter small">${count()} / 7 pieczęci</div></div></section>
-  <div class="layout"><div><section class="scene"><div class="city"><svg class="route" viewBox="0 0 960 630" aria-hidden="true"><path d="${path}"/></svg>${pins}</div>
-  <div class="pad"><div>${marker(all?'Sprawa zamknięta':'Warszawa · szlak gry')}<h3>${all?'Dwa dokumenty':nx===7?'Finał':short(nx)+' · '+cases[nx].title}</h3></div>${button(choice+' →',all?'finisz':'case:'+nx,'primary')}</div></section>
+ const links=cases.map((item,i)=>button(`<span class="relic relic-${i}" aria-hidden="true">${engraving(i)}<b>${i===7?'✦':short(i)}</b></span><span>${item.title}<small>${i===7?unlocked()?'Finał · sala wystawy':'Finał · zbierz 7 pieczęci':item.station+' · '+(won(i)?'zbadano':db.solved.includes(i*2)?'1 z 2':'2 tropy')}</small></span><i>${won(i)?'✓':i===7&&!unlocked()?'·':'→'}</i>`,'case:'+i,'case '+(won(i)?'ok':i===nx?'ct':''),i===7&&!unlocked()?'disabled':'')).join('');
+ show(`<section class="welcome"><div class="archive-intro">${marker('Powstanie styczniowe · Historia 7')}<h1 tabindex="-1">Druga pieczęć</h1><p>${intro}</p><div class="hero-action">${button(choice+' →',all?'finisz':'case:'+nx,'primary')}</div><div class="collection"><div class="rack">${rack}</div><div class="counter small">${count()} / 7 pieczęci</div></div></div><div class="archive-art" aria-hidden="true"></div></section>
+  <div class="layout"><div><section class="scene"><div class="city"><div class="atlas-caption" aria-hidden="true"><span>PLAN ŚLEDZTWA</span><strong>Warszawa</strong></div><div class="atlas-compass" aria-hidden="true">✧</div><svg class="route" viewBox="0 0 960 630" aria-hidden="true"><path d="${path}"/></svg>${pins}</div>
+  <div class="pad"><div>${marker(all?'Sprawa zamknięta':'Warszawa · szlak gry')}<h3>${all?'Dwa dokumenty':nx===7?'Finał':short(nx)+' · '+cases[nx].title}</h3></div><span class="atlas-code" aria-hidden="true">ARKUSZ 01</span></div></section>
   <div class="row mar">${button('Notatnik · '+count()+'/7','notes','ghost')}${won(7)&&missed().length?button('Wróć do błędów · '+missed().length,'review','ghost'):''}</div></div>
   <div class="file">${marker('Spis akt · możesz wybrać kolejność')}${links}</div></div>`);
 }
@@ -90,7 +102,7 @@ function loadTask(t,again=false){
  const stamp=stage===7?'Finał':'Akta '+short(stage);
  show(`${nav(stage===7&&!db.repeat.includes(num)?'<span class="marker">Finał · bez notatek</span>':'notes')}
   <div class="casebar"><div>${marker(stamp+' · '+c.station+' · trop '+(part+1)+'/2')}<h1 tabindex="-1">${q.title}</h1><p>${q.job}</p></div>${seal(c.token||'✦',won(stage))}</div>
-  <div class="article"><aside class="paper"><div class="marker">${stage===7?'Etykieta do uzupełnienia':'Ślad '+short(stage)+' / '+(part?'B':'A')}</div><blockquote>${q.sheet}</blockquote><div class="postmark">AKTA · 1863<span>${c.station}</span></div></aside><section class="panel pad"><div id="play"></div><div id="response" aria-live="polite"></div><div id="buttons"></div></section></div>`);
+  <div class="article task-${q.type}"><aside class="paper evidence evidence-${stage}"><div class="evidence-top"><div class="marker">${stage===7?'Etykieta do uzupełnienia':'Ślad '+short(stage)+' / '+(part?'B':'A')}</div><span class="relic relic-${stage}">${engraving(stage)}</span></div><blockquote>${q.sheet}</blockquote><div class="postmark">AKTA · 1863<span>${c.station}</span></div></aside><section class="panel pad"><div id="play"></div><div id="response" aria-live="polite"></div><div id="buttons"></div></section></div>`);
  redraw();
  if(d.solved)success(false);
 }
